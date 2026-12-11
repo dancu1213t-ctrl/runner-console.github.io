@@ -181,7 +181,7 @@ window.addEventListener('swift-driver-presence-ui',syncDriverSlide);
 document.addEventListener('DOMContentLoaded',syncDriverSlide);
 </script>
 <link rel="stylesheet" href="release-health.css?v=20261028">
-<script defer src="release-health.js?v=quality20261211a"></script>
+<script defer src="release-health.js?v=slim20261211a"></script>
 <link rel="stylesheet" href="support-requests.css?v=20261028">
 <script defer src="support-requests.js?v=verified20261028b"></script>
 <script defer src="private-push-test.js?v=20261028b"></script>
@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
   function toast(message){ const n=document.getElementById('toast');n.textContent=message;n.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.add('hide'),3600); }
   function initAudioContext(){ if(!audioContext){const C=window.AudioContext||window.webkitAudioContext;if(C) audioContext=new C()} if(audioContext?.state==='suspended') audioContext.resume(); }
   function playBeepSound(){if(!audioContext||document.hidden)return;[659.25,880].forEach((hz,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain(),t=audioContext.currentTime+i*.13;o.type='sine';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+.24);});}
-  function triggerLoudAlarm(){initAudioContext();document.getElementById('alarmBanner').classList.remove('hide');if(!alarmInterval){playBeepSound();alarmInterval=setInterval(playBeepSound,800)}}
+  function triggerLoudAlarm(){if(currentProfile?.role==='runner'&&window.SwiftRunNavigation)return;initAudioContext();document.getElementById('alarmBanner').classList.remove('hide');if(!alarmInterval){playBeepSound();alarmInterval=setInterval(playBeepSound,800)}}
   function stopLoudAlarm(){document.getElementById('alarmBanner').classList.add('hide');if(alarmInterval){clearInterval(alarmInterval);alarmInterval=null}}
   async function handleRunnerLogin(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password)return toast('Enter your email and password.');const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)return toast(error.message);await loadSignedInUser(data.user)}
   async function handleRunnerLogout(){stopLoudAlarm();await supabaseClient.auth.signOut();location.reload()}
@@ -827,7 +827,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 </style><script src="merchant-admin-requests.js?v=20261009"></script><link rel="stylesheet" href="merchant-management.css?v=20261009"><footer style="text-align:center;padding:18px;font:12px system-ui"><a href="privacy.html">Privacy</a> · <a href="delete-account.html">Account &amp; data deletion</a></footer>
 </body></html>
 <link rel="stylesheet" href="driver-navigation.css?v=quality20261211"><script src="driver-navigation.js?v=20261010road"></script><script src="team-ui.js?v=orders2"></script>
-<script src="team-notifications.js?v=roles20261009"></script>
+<script src="team-notifications.js?v=slim20261211a"></script>
 
 <script src="runner-receipts.js?v=orders2"></script>
 <script src="team-auth.js?v=auth6"></script>
@@ -838,7 +838,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 
 <script src="merchant-order-fees.js?v=launch20261025"></script>
 
-<link rel="stylesheet" href="run-navigation.css?v=quality20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><script src="run-navigation.js?v=quality20261211"></script>
+<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=slim20261211"></script><script src="run-navigation.js?v=slim20261211"></script>
 
 
 

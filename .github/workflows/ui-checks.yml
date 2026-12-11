@@ -14,3 +14,4 @@ jobs:
       - run: node tools/test-release-health.cjs
       - run: node tools/test-offer-amounts.cjs
       - run: node tools/test-offer-quality.cjs
+      - run: node tools/test-run-offer-ui.cjs

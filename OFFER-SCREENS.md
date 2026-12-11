@@ -1,5 +1,15 @@
 # Runner and driver offers
 
+## Compact runner update — 11 December 2026
+
+The runner screen now shows only run pay, pickup/shopping type, Paid/Unpaid beside that type, route time/distance, customer, order and store total. A supplied delivery note appears as plain text after the total. Stop lists, route dropdowns, repeated order descriptions, GPS diagnostics and collection explanations are hidden in both the offer and accepted-run views. GPS checks, route calculation, pickup progression and payment processing remain operational.
+
+Incoming runs use a native slide-to-accept control. A pointer must start on the left and move to the end; tapping the end or releasing an incomplete slide does not accept. Keyboard users can move the slider to its end. Existing availability, GPS and changed-payment checks still run before submission.
+
+While a visible offer waits, the slider gently bounces every three seconds with an original two-pair synthesized chime. Muting persists in the existing per-account sound preference. A speaker control unlocks audio when the browser requires a gesture. Motion respects reduced-motion preferences; alerts stop during a submission, while hidden/offline, when accepted, or when the offer closes. The older runner alarm and duplicate inbox beep do not play over this offer alert. Driver alerts are unchanged.
+
+Run `node tools/test-run-offer-ui.cjs` for slide, one-submit, bounce/chime, mute and lifecycle checks. The sections below describe the earlier map-and-earnings release; the compact runner layout above supersedes its runner presentation details.
+
 The black and orange offer screens use the existing Google Maps route and existing server actions. Desktop presents the route beside the offer; phones present the route above a compact dock. Key offer information and decision buttons are visible together at ordinary phone sizes. Long item descriptions show two lines; expand route details to read the complete instructions. Extra detail panels can scroll, including on short screens and with larger accessibility text.
 
 ## Delivery runners

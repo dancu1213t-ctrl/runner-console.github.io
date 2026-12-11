@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const source=fs.readFileSync('run-navigation.js','utf8');
 const render=source.slice(source.indexOf('function render(){'),source.indexOf('async function route('));
 function preview(order){const nodes=new Map(),node=()=>({textContent:'',classList:{toggle(){}},replaceChildren(){}}),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
- const sandbox={$,order,dialog:{classList:{toggle(){}}},available:()=>true,own:()=>false,updateMode(){},currentProfile:{role:'runner',dispatch_active:true},money:n=>'BZ$'+Number(n).toFixed(2),kindLabel:{},parseRun:o=>({pay:o.runner_pay,items:o.items||['2 drinks']}),hideCoordinates:s=>s,index:()=>0,stops:[],target:()=>null,displayStop:()=>'',document:{createElement:node},URLSearchParams};
+ const sandbox={$,order,dialog:{classList:{toggle(){},contains(){return false;}}},offerUI:{sync(){}},available:()=>true,own:()=>false,updateMode(){},currentProfile:{role:'runner',dispatch_active:true},money:n=>'BZ$'+Number(n).toFixed(2),kindLabel:{},parseRun:o=>({pay:o.runner_pay,items:o.items||['2 drinks']}),hideCoordinates:s=>s,index:()=>0,stops:[],target:()=>null,displayStop:()=>'',document:{createElement:node},URLSearchParams};
  vm.runInNewContext(render+'render();',sandbox);return id=>$(id).textContent;}
 let get=preview({runner_pay:8,swift_tip_cents:200,store_subtotal:20,customer_total:28,is_paid:true});
 assert.equal(get('rnPay'),'BZ$6.00');assert.match(get('rnTip'),/BZ\$2.00 tip.*BZ\$8.00 total earnings/);assert.equal(get('rnTotal'),'BZ$20.00');assert.equal(get('rnPayment'),'Paid');
