@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('run-navigation.js','utf8');
+const render=source.slice(source.indexOf('function render(){'),source.indexOf('async function route('));
+function preview(order){const nodes=new Map(),node=()=>({textContent:'',classList:{toggle(){}},replaceChildren(){}}),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
+ const sandbox={$,order,dialog:{classList:{toggle(){}}},available:()=>true,own:()=>false,updateMode(){},currentProfile:{role:'runner',dispatch_active:true},money:n=>'BZ$'+Number(n).toFixed(2),kindLabel:{},parseRun:o=>({pay:o.runner_pay,items:o.items||['2 drinks']}),hideCoordinates:s=>s,index:()=>0,stops:[],target:()=>null,displayStop:()=>'',document:{createElement:node},URLSearchParams};
+ vm.runInNewContext(render+'render();',sandbox);return id=>$(id).textContent;}
+let get=preview({runner_pay:8,swift_tip_cents:200,store_subtotal:20,customer_total:28,is_paid:true});
+assert.equal(get('rnPay'),'BZ$6.00');assert.match(get('rnTip'),/BZ\$2.00 tip.*BZ\$8.00 total earnings/);assert.equal(get('rnTotal'),'BZ$20.00');assert.equal(get('rnPayment'),'Paid');
+get=preview({runner_pay:0,store_subtotal:0,is_paid:false});assert.equal(get('rnPay'),'BZ$0.00');assert.equal(get('rnTotal'),'BZ$0.00');assert.equal(get('rnPayment'),'Unpaid');
+get=preview({runner_pay:null,store_subtotal:null,is_paid:null});assert.equal(get('rnPay'),'Not set');assert.equal(get('rnTotal'),'Not provided');assert.equal(get('rnPayment'),'Unpaid');
+get=preview({runner_pay:3.5,store_subtotal:12.25,items:['Order total: BZ$15.75','Tea']});assert.equal(get('rnBrief'),'Tea');assert.equal(get('rnTotal'),'BZ$12.25');
+const html=fs.readFileSync('index.html','utf8'),fare=html.slice(html.indexOf(' function driverFareCard(r){'),html.indexOf(' function routeLink(r){'));
+function driver(pricing,cap=1){return vm.runInNewContext(fare+'driverFareCard({pricing,status:"requested"})',{pricing,currentProfile:{role:'driver'},commissionSummary:{commissionRemaining:cap},commissionSummaryAt:Date.now()});}
+assert.match(driver({customerTotal:16,roadMiles:2}),/BZD \$15.50/);assert.match(driver({customerTotal:16,roadMiles:2},0),/BZD \$16.00/);
+assert.match(driver({customerTotal:16,deferredCancellationFee:2}),/BZD \$13.50/);
+assert.match(driver(null),/Fare unavailable/);
+assert.match(html,/data-offer-action="cancel"/);assert.match(html,/data-offer-action="accept"/);
+console.log('PASS: delivery fee, separate tip, store subtotal, zero/missing amounts, payment badges and driver commission calculations.');

@@ -113,3 +113,111 @@
 @media(max-height:650px){#runNavigation .rn-sheet{padding-top:15px;max-height:60%}#runNavigation #rnPinNotice{margin-bottom:10px;font-size:10px}#runNavigation .rn-tools{margin-bottom:10px;gap:8px}#runNavigation .rn-tools a,#runNavigation .rn-tools button{min-height:42px;padding:9px}#runNavigation .rn-actions #rnAction,#runNavigation .rn-actions #rnDecline{min-height:46px}#runNavigation .rn-actions{padding-top:10px}#runNavigation .rn-pay{font-size:25px}}
 
 #runNavigation .rn-tools button,#runNavigation .rn-tools a{width:100%;min-width:0;max-width:none}
+
+/* Run offer: real route above a clear, separate earnings and store ledger. */
+#runNavigation{width:min(1120px,100%);max-width:1120px;color:#17251e;background:#fff!important}
+#runNavigation .rn-map-stage{flex:1 1 44%;min-height:180px}
+#runNavigation header>div{border:1px solid #ffffffb3;box-shadow:0 8px 30px #102b2118}
+#runNavigation header small{font-size:11px;color:#536a5a;letter-spacing:.12em}
+#runNavigation header h2{font-size:16px}
+#runNavigation .rn-sheet{flex:0 1 57%;max-height:57%;padding:0!important;border-radius:26px 26px 0 0;margin-top:-14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -8px 36px #10251d14;border:1px solid #e9eee9;border-bottom:0}
+#runNavigation .rn-sheet:before{z-index:2;top:9px;background:#cdd8cf}
+#runNavigation .rn-sheet-scroll{padding:25px 24px 8px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;flex:1}
+#runNavigation .rn-earnings{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#runNavigation .rn-eyebrow{display:block;font-size:12px;letter-spacing:.11em;line-height:1.5;font-weight:800;color:#62766a}
+#runNavigation .rn-earnings .rn-eyebrow{color:#2c563e;font-size:14px;font-weight:850;letter-spacing:.07em}
+#runNavigation .rn-pay{font-size:clamp(38px,8vw,48px);font-weight:850;letter-spacing:-2px;line-height:1.12;text-align:left;color:#14271d;margin:3px 0 0;font-variant-numeric:tabular-nums}
+#runNavigation .rn-offer-tag{font-size:12px!important;font-weight:700;line-height:1.4;color:#395b43!important;background:#edf5ee;border:1px solid #dce9df;border-radius:10px;padding:8px 10px;max-width:135px;text-align:center;margin:0!important}
+#runNavigation #rnTip{font-size:12px;line-height:1.5;text-align:left;max-width:none;color:#718076;margin:6px 0 8px}
+#runNavigation #rnEta{font-size:14px;font-weight:700;line-height:1.5;color:#324e3c;margin:0 0 16px}
+#runNavigation .rn-customer-line{display:flex;align-items:center;gap:11px;border-top:1px solid #e8eee9;padding-top:15px}
+#runNavigation .rn-person-icon{display:grid;place-items:center;width:40px;height:40px;background:#f1f5f2;border-radius:13px;flex:none;color:#42634b}
+#runNavigation .rn-person-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+#runNavigation .rn-customer-line>div{min-width:0;flex:1}
+#runNavigation .rn-customer-line .rn-eyebrow{font-size:10px;letter-spacing:.12em}
+#runNavigation #rnCustomer{display:block;font-size:17px;line-height:1.4;font-weight:750;color:#1c3024;overflow-wrap:anywhere}
+#runNavigation .rn-payment{font-size:12px;font-weight:750;white-space:nowrap;color:#99602b;background:#fff4e7;border:1px solid #f0dfc9;border-radius:30px;padding:6px 11px}
+#runNavigation .rn-payment.is-paid{color:#226344;background:#eaf6ed;border-color:#cce8d4}
+#runNavigation #rnBrief{white-space:pre-line;background:none;padding:0;color:#57685d;font-size:14px;line-height:1.6;margin:12px 0 15px;overflow-wrap:anywhere}
+#runNavigation .rn-store-total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:#f4f7f4;border:1px solid #e6ece6;border-radius:14px;margin-bottom:10px}
+#runNavigation .rn-store-total span{display:block;font-size:14px;font-weight:650;color:#3b5041}
+#runNavigation .rn-store-total small{display:block;font-size:11px;letter-spacing:0;color:#7a877d;font-weight:500;margin-top:2px}
+#runNavigation .rn-store-total #rnTotal{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:#213d2a;white-space:nowrap;margin:0}
+#runNavigation details{margin:0;border-top:0;border-bottom:1px solid #e9eee9;flex:none}
+#runNavigation details summary{font-size:13px;min-height:45px;color:#536a5b;padding:10px 0}
+#runNavigation #rnTarget{font-size:15px;margin:5px 0 8px}
+#runNavigation #rnNotes,#runNavigation #rnPinNotice{font-size:12px;line-height:1.6}
+#runNavigation #rnStatus{font-size:12px;line-height:1.5;color:#78857c;margin:9px 0 0;min-height:0}
+#runNavigation .rn-actions{position:relative;bottom:auto;flex:none;margin:0;padding:12px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid #e7ede8;background:#fff;box-shadow:0 -6px 18px #18352105;gap:11px}
+#runNavigation .rn-actions #rnAction{min-height:52px;border-radius:14px;background:#183d29;border-color:#183d29;font-size:16px;font-weight:750;box-shadow:0 4px 12px #183d2918}
+#runNavigation .rn-actions #rnDecline{min-height:52px;flex:0 0 29%;border-radius:14px;font-size:14px;color:#77584e;border-color:#e7ded8;background:#fff}
+#runNavigation .rn-actions #rnAction:hover{background:#235336}
+#runNavigation .rn-map-modes,#runNavigation .rn-map-controls{bottom:28px}
+#runNavigation.rn-expanded .rn-sheet{max-height:72%}
+#runNavigation.rn-expanded .rn-map-stage{min-height:135px}
+@media(min-width:850px){
+ #runNavigation{height:min(860px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);border-radius:24px}
+ #runNavigation[open]{flex-direction:row}
+ #runNavigation .rn-map-stage{flex:1;min-width:0;min-height:100%;height:100%}
+ #runNavigation header{right:420px}
+ #runNavigation .rn-sheet,#runNavigation.rn-expanded .rn-sheet{width:420px;flex:0 0 420px;max-height:100%;height:100%;border-radius:0;margin:0;border-top:0;border-left:1px solid #e4ebe5;box-shadow:-6px 0 32px #12251d09}
+ #runNavigation .rn-sheet:before{display:none}
+ #runNavigation .rn-sheet-scroll{padding:32px 28px 16px}
+ #runNavigation .rn-pay{font-size:48px}
+ #runNavigation .rn-actions{padding:16px 28px 24px}
+ #runNavigation .rn-map-modes,#runNavigation .rn-map-controls{bottom:24px}
+ #runNavigation.rn-expanded .rn-map-modes{display:flex}
+ #runNavigation.rn-expanded .rn-map-controls{display:grid}
+}
+@media(max-width:370px){#runNavigation .rn-sheet-scroll{padding:23px 17px 8px}#runNavigation .rn-actions{padding-left:17px;padding-right:17px}#runNavigation .rn-offer-tag{max-width:110px;font-size:11px!important}#runNavigation .rn-pay{font-size:36px}}
+@media(max-height:650px) and (max-width:849px){#runNavigation .rn-sheet{max-height:64%}#runNavigation .rn-map-stage{min-height:125px}#runNavigation .rn-actions{padding-top:9px;padding-bottom:10px}#runNavigation .rn-actions #rnAction,#runNavigation .rn-actions #rnDecline{min-height:46px}}
+@media(prefers-reduced-motion:no-preference){#runNavigation[open] .rn-sheet{animation:rn-offer-arrive .25s ease-out}@keyframes rn-offer-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+
+/* Black and orange dispatch skin. Keep all decision-critical fields in view. */
+#runNavigation{color:#191919;height:100dvh;max-height:100dvh;border-radius:0;--run-accent:#f87921;--run-ink:#181818}
+#runNavigation header>div{background:#191919;border-color:#333;color:#fff}
+#runNavigation header small{color:#ffad70}
+#runNavigation header h2{color:#fff}
+#runNavigation .rn-earnings .rn-eyebrow{color:#b84b0a}
+#runNavigation .rn-pay{color:#151515}
+#runNavigation .rn-offer-tag{color:#b34e0c!important;background:#fff2e8;border-color:#f9dfcb}
+#runNavigation #rnEta{color:#343434}
+#runNavigation #rnTip,#runNavigation #rnStatus{color:#75716d}
+#runNavigation .rn-person-icon{color:#9f4a16;background:#fff2e8}
+#runNavigation .rn-customer-line{border-color:#ece9e6}
+#runNavigation .rn-customer-line .rn-eyebrow{color:#8b817a}
+#runNavigation #rnCustomer{color:#222}
+#runNavigation #rnBrief{color:#625a54;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0;line-height:1.45}
+#runNavigation .rn-store-total{background:#f8f7f5;border-color:#ebe8e4;margin-bottom:3px;padding:10px 13px}
+#runNavigation .rn-store-total span,#runNavigation .rn-store-total #rnTotal{color:#24201d}
+#runNavigation .rn-store-total small{color:#817971}
+#runNavigation .rn-actions{border-color:#eee9e5}
+#runNavigation .rn-actions #rnAction{color:#191919;background:#ff842d;border-color:#ff842d;box-shadow:0 4px 12px #e97b221c;font-weight:800}
+#runNavigation .rn-actions #rnAction:hover{background:#ff9b52}
+#runNavigation .rn-actions #rnDecline{color:#55504c;border-color:#e5dfda}
+#runNavigation .rn-tools a,#runNavigation .rn-tools button{color:#47403a;background:#faf7f4;border-color:#ede4dc}
+#runNavigation details summary{color:#695e55;font-size:12px;min-height:35px;padding:7px 0}
+#runNavigation .rn-turn{background:#1b1b1b}
+#runNavigation .rn-turn small{color:#ffb47b}
+#runNavigation .rn-map-modes button[aria-pressed=true]{background:#1c1c1c;color:#ff9b52}
+#runNavigation .rn-map-controls button{color:#25211e;border-color:#e8e1da}
+#runNavigation :focus-visible{outline-color:#fa842e}
+#runNavigation #rnStatus:empty{display:none}
+#runNavigation .rn-description-full{font-size:14px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:849px){
+ #runNavigation{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+ #runNavigation .rn-sheet{flex:0 0 auto;max-height:58%;min-height:0}
+ #runNavigation.rn-offer .rn-sheet-scroll{padding:21px 20px 4px}
+ #runNavigation.rn-offer .rn-pay{font-size:40px;line-height:1.05}
+ #runNavigation.rn-offer #rnTip{font-size:11px;margin:4px 0}
+ #runNavigation.rn-offer #rnEta{font-size:13px;margin-bottom:9px}
+ #runNavigation.rn-offer .rn-customer-line{padding-top:9px}
+ #runNavigation.rn-offer .rn-person-icon{width:34px;height:34px;border-radius:11px}
+ #runNavigation.rn-offer #rnCustomer{font-size:16px}
+ #runNavigation.rn-offer #rnBrief{font-size:13px;margin:8px 0}
+ #runNavigation.rn-offer .rn-actions{padding:9px 20px max(12px,env(safe-area-inset-bottom))}
+ #runNavigation.rn-offer .rn-actions #rnAction,#runNavigation.rn-offer .rn-actions #rnDecline{min-height:48px}
+ #runNavigation.rn-expanded .rn-sheet{max-height:75%}
+ #runNavigation.rn-expanded .rn-map-stage{min-height:110px}
+}
+@media(min-width:850px){#runNavigation{height:min(860px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);border-radius:24px}}

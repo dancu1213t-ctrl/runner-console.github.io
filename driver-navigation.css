@@ -10,3 +10,56 @@
 #swiftRideMap header{margin-bottom:10px!important}#swiftRideMap header h2{font-size:22px!important}#rideMapClose{min-height:44px!important;width:44px!important}.offer-customer{font-size:17px;margin-bottom:10px}.offer-route{padding:12px;gap:10px}.offer-route p{font-size:13px}#rideMapCanvas{height:clamp(150px,23dvh,230px)!important;min-height:150px!important}#rideOfferDetails .ride-money{margin:10px 0;padding:12px 16px}#rideOfferDetails .ride-money-lead strong{font-size:26px}#rideOfferDetails .ride-money-note,#rideOfferDetails .ride-money-explain{display:none}#rideOfferDetails .ride-money-breakdown{margin:6px 0}#rideOfferActions{gap:8px;margin-top:10px}#rideMapNotice,#rideRoadNote{margin:5px 0;font-size:11px}#rideOfferStatus:empty{display:none}
 @media(max-width:600px){#driverNavigation{padding-left:12px;padding-right:12px;gap:8px!important}.nav-instruction{padding:12px 16px;border-radius:16px}#driverNavigation h2{font-size:18px}.nav-tools{gap:6px}#driverNavigation .nav-tools>*{padding:8px;font-size:12px}.nav-trip strong{font-size:16px}#navETA{font-size:22px}#rideOfferActions{grid-template-columns:1fr}.offer-route{grid-template-columns:1fr;gap:8px}#driverNavigation #navVoice{font-size:12px;padding:10px}}
 @media(prefers-reduced-motion:no-preference){#driverNavigation[open]{animation:driver-nav-enter .2s ease-out}@keyframes driver-nav-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+
+/* SwiftRide offers: edge-to-edge route, compact fare dock, fixed actions. */
+#swiftRideMap{position:fixed;inset:0;margin:auto!important;width:100%!important;max-width:1120px!important;height:100dvh!important;max-height:100dvh!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#fff;color:#1c1c1c;font:14px/1.45 Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+#swiftRideMap *{box-sizing:border-box}
+#swiftRideMap[open]{display:grid!important;grid-template-rows:minmax(155px,1fr) auto;gap:0}
+#swiftRideMap header{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);left:16px;right:16px;margin:0!important;pointer-events:none;justify-content:space-between}
+#swiftRideMap header h2{background:#181818;color:#fff;border-radius:14px;padding:12px 16px;font-size:16px!important;letter-spacing:-.3px;box-shadow:0 5px 20px #0002;line-height:1.3}
+#swiftRideMap #rideMapClose{pointer-events:auto;min-height:44px!important;width:44px!important;border-radius:50%;border:0;background:#fff;color:#222;font-size:19px;box-shadow:0 5px 20px #0002;padding:0}
+#swiftRideMap #rideMapCanvas{height:100%!important;min-height:155px!important;border-radius:0;background:#eeeae5}
+#swiftRideMap .ride-offer-dock{position:relative;z-index:4;margin-top:-12px;border-radius:25px 25px 0 0;background:#fff;box-shadow:0 -5px 30px #25170e12;padding:20px 22px max(14px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;max-height:66dvh;scrollbar-width:thin}
+#swiftRideMap .ride-offer-dock:before{content:'';position:absolute;top:8px;left:calc(50% - 17px);width:34px;height:4px;border-radius:4px;background:#dcd6d1}
+#swiftRideMap #rideOfferDetails{display:flex;flex-direction:column}
+#swiftRideMap #rideOfferDetails .ride-money{order:-1;background:none;border:0;border-radius:0;padding:0;margin:0 0 10px}
+#swiftRideMap .ride-money-lead{align-items:center}
+#swiftRideMap .ride-money-lead span{font-size:12px!important;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:#b65310!important}
+#swiftRideMap .ride-money-lead strong{font-size:40px!important;line-height:1.15;letter-spacing:-1.6px;color:#161616;font-weight:850}
+#swiftRideMap .ride-money-lead>small{font-size:11px;color:#7c746d;text-align:right;max-width:100px}
+#swiftRideMap .offer-customer{font-size:15px;color:#38312b;margin:0 0 10px;line-height:1.4}
+#swiftRideMap .offer-customer small{font-size:10px;color:#93887d}
+#swiftRideMap .offer-route{display:grid;grid-template-columns:1fr;gap:10px;padding:11px 13px;background:#f8f7f5;border:1px solid #ebe6e1;border-radius:14px}
+#swiftRideMap .offer-route>div{gap:11px}
+#swiftRideMap .offer-route b{width:25px;height:25px;font-size:11px;background:#222;color:#fff}
+#swiftRideMap .offer-route>div:last-child b{background:#ff852d;color:#1e1e1e}
+#swiftRideMap .offer-route p{font-size:13px;color:#423a33;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#swiftRideMap .offer-route small{font-size:10px;color:#8b7c6f;text-transform:uppercase;letter-spacing:.07em;font-weight:750}
+#swiftRideMap #rideTripEstimate{font-size:12px;font-weight:700;color:#665649;margin:9px 0 5px;line-height:1.4}
+#swiftRideMap .ride-extra{font-size:12px;margin:0;border-top:1px solid #eee7e1}
+#swiftRideMap .ride-extra>summary{font-size:12px;color:#806d5d;cursor:pointer;min-height:33px;padding:7px 0}
+#swiftRideMap #rideOfferMore .ride-money-breakdown{margin:8px 0;color:#5d4d40}
+#swiftRideMap #rideOfferMore .ride-money-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+#swiftRideMap #rideOfferMore dd{margin:0;font-weight:700}
+#swiftRideMap #rideOfferMore p{font-size:12px;line-height:1.6;color:#796a5e}
+#swiftRideMap #rideOfferMore .ride-money-explain{display:block}
+#swiftRideMap #rideMapNotice,#swiftRideMap #rideRoadNote{font-size:11px;line-height:1.5;color:#8c7c6d;margin:7px 0}
+#swiftRideMap #rideOfferActions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:8px 0 0;padding:0;background:#fff}
+#swiftRideMap #rideOfferActions button{min-height:50px;border:1px solid #e6ddd5;border-radius:13px;font:700 14px inherit;background:#fff;color:#665a50;padding:12px}
+#swiftRideMap #rideOfferActions button[data-offer-action=accept]{background:#ff842d;border-color:#ff842d;color:#191919;font-weight:800;font-size:16px;box-shadow:0 4px 14px #f879211a}
+#swiftRideMap #rideOfferActions button:disabled{opacity:.55;cursor:wait}
+#swiftRideMap #rideOfferStatus{font-size:12px;margin:4px 0;color:#b54823}
+#swiftRideMap :focus-visible{outline:3px solid #fa842e;outline-offset:2px}
+#driverNavigation .nav-instruction{background:#191919}
+#driverNavigation .nav-primary{background:#ff842d;color:#191919;border-color:#ff842d}
+@media(min-width:850px){
+ #swiftRideMap{height:min(860px,calc(100dvh - 48px))!important;max-height:calc(100dvh - 48px)!important;border-radius:24px!important}
+ #swiftRideMap[open]{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:1fr}
+ #swiftRideMap header{right:416px}
+ #swiftRideMap .ride-offer-dock{height:100%;max-height:100%;margin:0;border-radius:0;display:flex;flex-direction:column;padding:32px 26px 24px;border-left:1px solid #ebe6e1}
+ #swiftRideMap .ride-offer-dock:before{display:none}
+ #swiftRideMap #rideOfferActions{margin-top:auto;padding-top:14px}
+ #swiftRideMap .ride-money-lead strong{font-size:44px!important}
+ #swiftRideMap .offer-route{gap:17px;padding:17px;margin-top:10px}
+}
+@media(max-height:700px) and (max-width:849px){#swiftRideMap .ride-offer-dock{padding:19px 17px 10px;max-height:70dvh}#swiftRideMap .ride-money-lead strong{font-size:34px!important}#swiftRideMap .offer-route{gap:7px;padding:8px 11px}#swiftRideMap .offer-customer{margin-bottom:7px}#swiftRideMap #rideOfferActions button{min-height:44px}}
