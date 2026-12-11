@@ -6,7 +6,7 @@ The runner screen now shows only run pay, pickup/shopping type, Paid/Unpaid besi
 
 Incoming runs use a native slide-to-accept control. A pointer must start on the left and move to the end; tapping the end or releasing an incomplete slide does not accept. Keyboard users can move the slider to its end. Existing availability, GPS and changed-payment checks still run before submission.
 
-While a visible offer waits, the slider gently bounces every three seconds with an original two-pair synthesized chime. Muting persists in the existing per-account sound preference. A speaker control unlocks audio when the browser requires a gesture. Motion respects reduced-motion preferences; alerts stop during a submission, while hidden/offline, when accepted, or when the offer closes. The older runner alarm and duplicate inbox beep do not play over this offer alert. Driver alerts are unchanged.
+While a visible offer waits, the slider gently bounces every 1.75 seconds with an original two-pair synthesized chime. A short two-pulse vibration accompanies it where the browser supports vibration; muting, hiding or closing the offer cancels vibration. Muting persists in the existing per-account sound preference. A speaker control unlocks audio when the browser requires a gesture. Motion respects reduced-motion preferences; alerts stop during a submission, while hidden/offline, when accepted, or when the offer closes. The older runner alarm and duplicate inbox beep do not play over this offer alert. Driver alerts are unchanged.
 
 Run `node tools/test-run-offer-ui.cjs` for slide, one-submit, bounce/chime, mute and lifecycle checks. The sections below describe the earlier map-and-earnings release; the compact runner layout above supersedes its runner presentation details.
 

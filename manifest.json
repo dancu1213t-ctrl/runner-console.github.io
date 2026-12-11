@@ -1,24 +1,18 @@
 {
   "id": "/",
-  "name": "SwiftShop Team",
-  "short_name": "SwiftShop",
-  "description": "SwiftShop dispatch, deliveries and SwiftRide",
+  "name": "SwiftDriver",
+  "short_name": "SwiftDriver",
+  "description": "SwiftDriver delivery and ride team portal",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f6f7f5",
+  "background_color": "#ffffff",
   "theme_color": "#ff6a00",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
+      "src": "/swiftdriver-logo.png?v=swiftdriver20261211",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
     }

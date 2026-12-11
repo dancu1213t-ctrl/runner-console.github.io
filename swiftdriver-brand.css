@@ -1,0 +1,5 @@
+#loginScreen .brand-mark,#dashboardScreen .brand-mark.brand-mark--dark{background:#000!important;padding:0!important;overflow:hidden;border:0!important;box-shadow:0 5px 18px #00000014}
+#loginScreen .brand-mark{width:104px!important;height:104px!important;border-radius:24px!important}
+#dashboardScreen .brand-mark{width:48px!important;height:48px!important;flex:none;border-radius:13px!important}
+#loginScreen .brand-logo,#dashboardScreen .brand-logo{display:block;width:100%!important;height:100%!important;object-fit:contain;border-radius:inherit}
+#loginScreen h1{color:#1a1a1a!important;letter-spacing:-.04em}

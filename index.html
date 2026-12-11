@@ -5,11 +5,11 @@
   <meta name="swiftshop-build" content="team-orders-fixed-20261004" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ff6a00" />
-  <meta name="description" content="SwiftShop runner and SwiftRide driver team app" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <title>SwiftShop — Runner &amp; Driver Team</title>
+  <meta name="description" content="SwiftDriver delivery and ride team portal" />
+  <link rel="manifest" href="manifest.json?v=swiftdriver20261211" />
+  <link rel="icon" type="image/png" href="swiftdriver-logo.png?v=swiftdriver20261211" />
+  <link rel="apple-touch-icon" href="swiftdriver-logo.png?v=swiftdriver20261211" />
+  <title>SwiftDriver — Runner &amp; Driver Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -181,11 +181,11 @@ window.addEventListener('swift-driver-presence-ui',syncDriverSlide);
 document.addEventListener('DOMContentLoaded',syncDriverSlide);
 </script>
 <link rel="stylesheet" href="release-health.css?v=20261028">
-<script defer src="release-health.js?v=slim20261211a"></script>
+<script defer src="release-health.js?v=swiftdriver20261211"></script>
 <link rel="stylesheet" href="support-requests.css?v=20261028">
 <script defer src="support-requests.js?v=verified20261028b"></script>
 <script defer src="private-push-test.js?v=20261028b"></script>
-<link rel="stylesheet" href="offer-quality.css?v=quality20261211"><script src="offer-quality.js?v=quality20261211"></script></head>
+<link rel="stylesheet" href="offer-quality.css?v=quality20261211"><script src="offer-quality.js?v=quality20261211"></script><link rel="stylesheet" href="swiftdriver-brand.css?v=swiftdriver20261211"></head>
 <body class="text-slate-800 min-h-screen selection:bg-emerald-600 selection:text-white">
   <div class="orb w-80 h-80 bg-orange-300 -top-24 -left-24"></div><div class="orb w-96 h-96 bg-amber-200 -bottom-48 -right-20"></div>
 
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
 
   <section id="loginScreen" class="min-h-screen grid place-items-center p-5 noise">
     <div class="signin-shell w-full max-w-md rounded-[2rem] p-8 sm:p-10">
-      <div class="text-center"><div class="brand-mark w-16 h-16 rounded-[1.35rem] mx-auto"><img src="logo.png" alt="SwiftShop" class="brand-logo" /></div><h1 class="mt-4 text-2xl font-extrabold tracking-tight text-[#6b2b1a]">SwiftShop</h1><p class="mt-1 text-xs font-bold text-slate-400">Made for SwiftShop Runners</p></div>
+      <div class="text-center"><div class="brand-mark w-16 h-16 rounded-[1.35rem] mx-auto"><img src="swiftdriver-logo.png?v=swiftdriver20261211" alt="SwiftDriver" class="brand-logo" /></div><h1 class="mt-4 text-2xl font-extrabold tracking-tight text-[#6b2b1a]">SwiftDriver</h1><p class="mt-1 text-xs font-bold text-slate-400">Made for SwiftDriver runners</p></div>
       <div class="mt-9 space-y-5"><label class="block"><span class="text-[10px] font-extrabold uppercase tracking-[.13em] text-slate-500">Email</span><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" class="signin-input" /></label>
       <label class="block"><span class="text-[10px] font-extrabold uppercase tracking-[.13em] text-slate-500">Password</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••" class="signin-input" /></label>
       <button onclick="handleRunnerLogin()" class="signin-button w-full py-3.5 active:scale-[.99] transition rounded-2xl text-white text-xs tracking-[.08em] uppercase font-extrabold">Sign in</button></div>
@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
   </section>
 
   <main id="dashboardScreen" class="hide max-w-6xl mx-auto px-4 py-5 sm:py-8 pb-28">
-    <header class="flex items-center justify-between gap-4 mb-5"><div class="flex items-center gap-3"><div class="brand-mark brand-mark--dark w-11 h-11 rounded-2xl"><img src="logo.png" alt="SwiftShop" class="brand-logo" /></div><div><h1 class="font-extrabold tracking-tight leading-tight">SwiftShop <span class="text-slate-400 font-semibold">/</span> <span id="runnerTitle">Runner</span></h1><p class="text-[10px] text-emerald-700 font-extrabold tracking-[.13em] uppercase"><span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>Your team workspace</p></div></div><div class="flex items-center gap-2"><button id="availabilityButton" onclick="toggleRunnerAvailability()" class="px-3 py-2.5 rounded-xl text-xs font-extrabold">● Active</button><button id="notifyButton" onclick="enableNotifications()" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold hover:border-emerald-300">🔔 Alerts</button><button onclick="handleRunnerLogout()" class="px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Exit</button></div></header>
+    <header class="flex items-center justify-between gap-4 mb-5"><div class="flex items-center gap-3"><div class="brand-mark brand-mark--dark w-11 h-11 rounded-2xl"><img src="swiftdriver-logo.png?v=swiftdriver20261211" alt="SwiftDriver" class="brand-logo" /></div><div><h1 class="font-extrabold tracking-tight leading-tight">SwiftDriver <span class="text-slate-400 font-semibold">/</span> <span id="runnerTitle">Runner</span></h1><p class="text-[10px] text-emerald-700 font-extrabold tracking-[.13em] uppercase"><span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>Your team workspace</p></div></div><div class="flex items-center gap-2"><button id="availabilityButton" onclick="toggleRunnerAvailability()" class="px-3 py-2.5 rounded-xl text-xs font-extrabold">● Active</button><button id="notifyButton" onclick="enableNotifications()" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold hover:border-emerald-300">🔔 Alerts</button><button onclick="handleRunnerLogout()" class="px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Exit</button></div></header>
 
     <section class="earnings-strip mb-5" aria-label="Runner earnings summary">
       <div class="earnings-cell"><p class="earnings-label">Cashout balance</p><p class="earnings-value" id="earningsTotal">$0.00</p><p class="earnings-note">Online and SwiftPay add; Cash runs deduct.</p><button id="cashoutButton" onclick="requestCashout()" class="mt-3 rounded-xl bg-[#652d1b] px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-wider text-white hover:bg-[#4f2113]">Cash out</button></div>
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
 
     <section class="bg-white rounded-[1.6rem] border border-slate-200 card overflow-hidden"><div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between"><div><p class="text-[10px] uppercase tracking-[.18em] font-extrabold text-emerald-700">Live workboard</p><h2 class="text-xl font-extrabold tracking-tight mt-1">Your runs</h2></div><div class="flex gap-2 overflow-x-auto"><button id="tabAvailable" onclick="switchTab('available')" class="tab">Available <b id="badgeAvailable">0</b></button><button id="tabActive" onclick="switchTab('active')" class="tab">Active <b id="badgeActive">0</b></button><button id="tabHistory" onclick="switchTab('history')" class="tab">History</button></div></div><div id="ordersContainer" class="p-4 sm:p-6 space-y-4"><div class="text-center py-10 text-sm text-slate-400">Loading live runs…</div></div></section>
   </main>
-  <footer class="fixed bottom-0 inset-x-0 bg-white/85 backdrop-blur border-t border-slate-200 text-center py-2.5 text-[10px] text-slate-400 font-bold">SWIFTSHOP LOGISTICS · RUNNER OPERATIONS</footer>
+  <footer class="fixed bottom-0 inset-x-0 bg-white/85 backdrop-blur border-t border-slate-200 text-center py-2.5 text-[10px] text-slate-400 font-bold">SWIFTDRIVER · RUNNER OPERATIONS</footer>
 
 <script>
   let declinedRunIds=new Set(),grossTotals={};
@@ -659,7 +659,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 (() => {
  const $=id=>document.getElementById(id);
  const login=$('loginScreen'),shell=login.querySelector('.signin-shell');
- shell.querySelector('p').textContent='Deliver with SwiftShop. Drive with SwiftRide.';
+ shell.querySelector('p').textContent='Deliver with SwiftDriver. Drive with SwiftRide.';
  const tabs=document.createElement('div');tabs.className='worker-auth-tabs';tabs.innerHTML='<button type="button" id="workerSignIn" aria-pressed="true">Sign in</button><button type="button" id="workerApply" aria-pressed="false">Join the team</button>';
  const loginFields=shell.querySelector('.space-y-5');loginFields.before(tabs);
  const apply=document.createElement('form');apply.id='workerApplyForm';apply.hidden=true;
@@ -668,7 +668,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
  function mode(join){apply.hidden=!join;loginFields.hidden=join;confirmApply.hidden=true;tabs.hidden=false;$('workerSignIn').setAttribute('aria-pressed',String(!join));$('workerApply').setAttribute('aria-pressed',String(join));}
  $('workerApply').onclick=()=>mode(true);$('workerSignIn').onclick=()=>mode(false);
  if(document.body.dataset.applyKind==='driver')apply.elements.kind.value='driver';
- const wait=document.createElement('section');wait.id='workerWaiting';wait.hidden=true;wait.innerHTML='<div class="worker-wait-card"><span>SWIFTSHOP TEAM</span><h1 id="workerWaitTitle">Application received</h1><p id="workerWaitNotice"></p><button type="button" id="workerCheck">Check approval</button><button type="button" onclick="handleRunnerLogout()">Sign out</button></div>';document.body.append(wait);
+ const wait=document.createElement('section');wait.id='workerWaiting';wait.hidden=true;wait.innerHTML='<div class="worker-wait-card"><span>SWIFTDRIVER TEAM</span><h1 id="workerWaitTitle">Application received</h1><p id="workerWaitNotice"></p><button type="button" id="workerCheck">Check approval</button><button type="button" onclick="handleRunnerLogout()">Sign out</button></div>';document.body.append(wait);
  async function rpc(name,args={}){const {data,error}=await supabaseClient.rpc(name,args).abortSignal(AbortSignal.timeout(15000));if(error)throw error;return data;}
  let pendingUser=null;
  const originalLoad=window.loadSignedInUser;
@@ -838,7 +838,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 
 <script src="merchant-order-fees.js?v=launch20261025"></script>
 
-<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=slim20261211"></script><script src="run-navigation.js?v=slim20261211"></script>
+<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="run-navigation.js?v=slim20261211"></script>
 
 
 
