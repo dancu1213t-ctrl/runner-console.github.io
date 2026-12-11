@@ -1,0 +1,13 @@
+#offerConnection{position:fixed;z-index:10000;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(560px,calc(100% - 24px));padding:12px 15px;border:1px solid #e8c2a7;border-radius:14px;background:#211a16;color:#fff4eb;box-shadow:0 5px 20px #0002;font:600 13px/1.5 system-ui}
+#offerConnection[hidden]{display:none}
+#offerConnection button{flex:none;min-height:38px;background:#ff842d;color:#191919;border:0;border-radius:9px;padding:8px 11px;font:700 12px system-ui}
+body:has(dialog[open]) #offerConnection{display:none}
+#runNavigation[data-offer-offline=true] header:after,#swiftRideMap[data-offer-offline=true] header:after{content:'Offline · reconnect before accepting';position:absolute;top:calc(100% + 9px);left:0;right:0;padding:9px 12px;background:#211a16;color:#ffbb88;border-radius:11px;font:700 12px/1.4 system-ui;box-shadow:0 4px 12px #0002}
+html[data-offer-offline=true] #rnAction,html[data-offer-offline=true] #rnDecline,html[data-offer-offline=true] #rideOfferActions button{opacity:.45;cursor:not-allowed}
+#runNavigation .rn-collection{font-size:11px;line-height:1.45;color:#8b4d1f;background:#fff5eb;border-radius:9px;padding:7px 10px;margin:6px 0 2px;font-weight:650}
+#runNavigation #rnCustomer{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#swiftRideMap #ridePickupEstimate{font-size:12px;font-weight:750;color:#a95318;margin:9px 0 0;line-height:1.4}
+#swiftRideMap #rideTripEstimate{margin-top:3px}
+#swiftRideMap #rideOfferMore .offer-route p{display:block;overflow:visible}
+@media(max-height:720px) and (max-width:849px){#runNavigation.rn-offer .rn-sheet{max-height:69%}#runNavigation.rn-offer .rn-map-stage{min-height:120px}#runNavigation.rn-offer .rn-sheet-scroll{padding:18px 16px 3px}#runNavigation.rn-offer .rn-pay{font-size:34px}#runNavigation.rn-offer #rnTip{font-size:10px}#runNavigation.rn-offer .rn-collection{font-size:10px;padding:5px 8px}#runNavigation.rn-offer #rnStatus{font-size:10px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#runNavigation *,#swiftRideMap *{scroll-behavior:auto;animation:none!important;transition:none!important}}
