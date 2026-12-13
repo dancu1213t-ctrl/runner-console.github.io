@@ -1,0 +1,80 @@
+html.runner-map-open,html.runner-map-open body{overflow:hidden;overscroll-behavior:none}
+html.runner-map-open #dashboardScreen,html.runner-map-open body>footer,html.runner-map-open .orb{display:none!important}
+#runnerMapHome[hidden],#runnerMapHome [hidden]{display:none!important}
+#runnerMapHome{position:fixed;inset:0;height:100dvh;z-index:45;background:#292f38;color:#fff;font-family:Manrope,system-ui,sans-serif;isolation:isolate;overflow:hidden}
+#dutyMap{position:absolute;inset:0 0 124px}
+#runnerMapHome button{font:700 12px Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#runnerMapHome .duty-map-top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+#runnerMapHome .duty-map-top button,#runnerMapHome .duty-map-side button{pointer-events:auto;border:1px solid #ffffff16;color:#fff;background:#171c20ef;box-shadow:0 4px 18px #0003;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:11px}
+#runnerMapHome button svg{width:22px;height:22px}
+#runnerMapHome #dutyToday{width:auto;min-width:108px;height:auto;min-height:44px;border-radius:30px;padding:8px 18px;gap:2px}
+#runnerMapHome #dutyToday strong{color:#a8dbb8;font-size:20px;letter-spacing:-.8px;line-height:1.1}
+#runnerMapHome #dutyToday small{font-size:8px;letter-spacing:.15em;color:#a0aaa8}
+#runnerMapHome .duty-map-side{position:absolute;right:18px;bottom:calc(210px + env(safe-area-inset-bottom));display:grid;gap:10px}
+#runnerMapHome #dutyMapNotice{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));left:18px;right:18px;pointer-events:none;font-size:10px;color:#e2e8e7;background:#1c2229d9;backdrop-filter:blur(6px);border:1px solid #ffffff12;border-radius:10px;padding:8px 12px;max-width:420px}
+#runnerMapHome #dutyMapNotice:empty{display:none}
+#runnerMapHome .duty-online-card{position:absolute;bottom:0;left:0;right:0;background:#141719;border-top:1px solid #ffffff15;border-radius:22px 22px 0 0;padding:20px 22px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 36px #0002}
+#runnerMapHome .duty-online-card>div:first-child{display:flex;align-items:center;gap:9px}
+#runnerMapHome .duty-online-card strong{font-size:17px;letter-spacing:-.3px}
+#runnerMapHome #dutyOnlineDot{width:8px;height:8px;border-radius:50%;background:#8dd2a3;box-shadow:0 0 0 4px #8dd2a315}
+#runnerMapHome #dutyOnlineDot.is-offline{background:#ff8a32}
+#runnerMapHome #dutyOffline{margin-left:auto;border:1px solid #ffffff26;background:transparent;color:#bdc5c7;border-radius:18px;padding:7px 11px;font-size:10px}
+#runnerMapHome .duty-online-card p{margin:7px 0 13px;color:#9ca7a9;font-size:12px;line-height:1.5}
+#runnerMapHome .duty-time{border-top:1px solid #ffffff10;padding-top:10px;display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#849195}
+#runnerMapHome .duty-time span:first-child{color:#d3dbdb}
+#dutyHomeDialog,#dutyMenuDialog{font-family:Manrope,system-ui,sans-serif;color:#f6f6f5;background:#151719;border:0;box-sizing:border-box}
+#dutyHomeDialog{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;overscroll-behavior:contain}
+#dutyHomeDialog::backdrop,#dutyMenuDialog::backdrop{background:#0009}
+#dutyHomeDialog>header{position:sticky;top:0;z-index:2;background:#151719ee;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid #ffffff10}
+#dutyHomeDialog>header h2{font-size:15px;margin:0;font-weight:700}
+#dutyHomeDialog>header button,#dutyMenuDialog header button{border:0;background:#262b2f;color:#fff;width:36px;height:36px;border-radius:50%;font-size:19px;cursor:pointer}
+#dutyHomeContent{max-width:680px;margin:auto;padding:22px 20px calc(30px + env(safe-area-inset-bottom))}
+#dutyHomeDialog .duty-day-total{padding:10px 0 28px}
+#dutyHomeDialog .duty-day-total small{color:#9aa4a6;text-transform:uppercase;font-size:10px;letter-spacing:.12em}
+#dutyHomeDialog .duty-day-total h1{font-size:48px;letter-spacing:-2px;line-height:1.1;font-weight:800;margin:12px 0}
+#dutyHomeDialog .duty-day-total p{color:#9aa4a6;font-size:12px}
+#dutyHomeDialog .duty-balances{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#dutyHomeDialog .duty-balances article{padding:17px;background:#22272b;border:1px solid #ffffff0c;border-radius:16px;min-width:0}
+#dutyHomeDialog .duty-balances small{display:block;font-size:10px;color:#c0c7c8}
+#dutyHomeDialog .duty-balances strong{display:block;font-size:25px;font-weight:800;letter-spacing:-1px;margin:10px 0;color:#add9b9;overflow-wrap:anywhere}
+#dutyHomeDialog .duty-balances article+article strong{color:#ffab6e}
+#dutyHomeDialog .duty-balances p{font-size:10px;color:#8f9a9e;line-height:1.6;margin:0}
+#dutyHomeDialog .duty-note{font-size:11px;line-height:1.7;color:#8e9b9f;margin:16px 0}
+#dutyHomeDialog .duty-earnings-link{background:#ff852d;color:#171719;border:0;border-radius:12px;padding:13px 18px;font:800 12px Manrope,system-ui,sans-serif;cursor:pointer}
+#dutyHomeDialog .duty-runs-title{font-size:13px;margin:28px 0 10px;font-weight:700}
+#dutyHomeDialog .duty-run-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;color:white;padding:17px 0;border:0;border-bottom:1px solid #ffffff10;cursor:pointer;font-family:inherit}
+#dutyHomeDialog .duty-run-row span{min-width:0}
+#dutyHomeDialog .duty-run-row span strong{font-size:13px;font-weight:700;display:block}
+#dutyHomeDialog .duty-run-row span small{font-size:10px;color:#8a979c;display:block;margin-top:6px}
+#dutyHomeDialog .duty-run-row>strong{font-size:16px;white-space:nowrap}
+#dutyHomeDialog .duty-detail-line{padding:17px 0;border-bottom:1px solid #ffffff10;display:flex;justify-content:space-between;gap:20px}
+#dutyHomeDialog .duty-detail-line small{font-size:12px;color:#8c989c}
+#dutyHomeDialog .duty-detail-line strong{font-size:12px;font-weight:600;text-align:right;overflow-wrap:anywhere}
+#dutyMenuDialog{width:min(340px,90vw);max-height:85dvh;border:1px solid #ffffff12;border-radius:24px;padding:20px}
+#dutyMenuDialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#dutyMenuDialog nav{display:grid;gap:4px}
+#dutyMenuDialog nav button{padding:14px;border:0;border-radius:10px;background:transparent;color:#dce1e3;text-align:left;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+#dutyMenuDialog nav button:hover{background:#ffffff0a}
+@media(min-width:900px){#runnerMapHome .duty-online-card{max-width:460px;left:50%;transform:translateX(-50%);bottom:20px;border-radius:22px;border:1px solid #ffffff15}#dutyMap{inset:0}#runnerMapHome #dutyMapNotice{bottom:192px}#runnerMapHome .duty-map-side{bottom:210px}}
+@media(prefers-reduced-motion:no-preference){#runnerMapHome{animation:duty-in .22s ease-out}#dutyHomeDialog[open],#dutyMenuDialog[open]{animation:duty-in .18s ease-out}@keyframes duty-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+
+
+/* Compact dark offer surface; existing fields and slide actions stay intact. */
+#runNavigation.rn-offer{background:#181b1f;color:#f5f6f5}
+#runNavigation.rn-offer .rn-sheet,#runNavigation.rn-offer .rn-actions{background:#181b1f;border-color:#ffffff14}
+#runNavigation.rn-offer .rn-sheet:before{background:#586066}
+#runNavigation.rn-offer .rn-pay,#runNavigation.rn-offer #rnCustomer,#runNavigation.rn-offer #rnEta{color:#f6f6f4}
+#runNavigation.rn-offer .rn-earnings .rn-eyebrow{color:#ffaa6c}
+#runNavigation.rn-offer .rn-offer-tag{color:#ffb57e!important;background:#422b1c;border-color:#64422a}
+#runNavigation.rn-offer #rnTip,#runNavigation.rn-offer #rnStatus,#runNavigation.rn-offer #rnBrief{color:#aab2b5}
+#runNavigation.rn-offer .rn-customer-line{border-color:#ffffff13}
+#runNavigation.rn-offer .rn-customer-line .rn-eyebrow{color:#8d9a9d}
+#runNavigation.rn-offer .rn-person-icon{background:#33291f;color:#ffb075}
+#runNavigation.rn-offer .rn-store-total{background:#242a2f;border-color:#ffffff10}
+#runNavigation.rn-offer .rn-store-total span,#runNavigation.rn-offer .rn-store-total #rnTotal{color:#e9eded}
+#runNavigation.rn-offer #rnCollection{background:#3a2c20;color:#f4bc8d;border-color:#65452b}
+#runNavigation.rn-offer .rn-delivery-note{background:#22282c;border-color:#ffffff10;color:#b9c3c6}
+#runNavigation.rn-offer .rn-delivery-note span{color:#ffb57b}
+#runNavigation.rn-offer .rn-payment{background:#3d3024;color:#edbe8e;border-color:#705137}
+#runNavigation.rn-offer .rn-payment.is-paid{background:#213a2d;color:#a5dab7;border-color:#375947}
+#runNavigation.rn-offer .rn-actions #rnDecline{background:#252a2f;color:#e5e8e9;border-color:#ffffff20}

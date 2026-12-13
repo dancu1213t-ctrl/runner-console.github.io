@@ -1,0 +1,12 @@
+/* GPS course only: no simulated movement or compass claims. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SwiftRunnerHeading=api;})(typeof window!=='undefined'?window:globalThis,function(){
+'use strict';const normal=n=>(n%360+360)%360,delta=(a,b)=>((b-a+540)%360)-180;
+function metres(a,b){const rad=Math.PI/180,lat=(a.lat+b.lat)*rad/2;return Math.hypot((b.lat-a.lat)*111195,(b.lng-a.lng)*111195*Math.cos(lat));}
+function course(previous,current){if(!current||![current.lat,current.lng,current.at,current.accuracy].every(Number.isFinite)||current.accuracy>50)return null;
+ if(Number.isFinite(current.heading)&&Number.isFinite(current.speed)&&current.speed>=.7)return normal(current.heading);
+ if(!previous||![previous.lat,previous.lng,previous.at,previous.accuracy].every(Number.isFinite)||previous.accuracy>50||current.at<=previous.at||current.at-previous.at>30000||metres(previous,current)<Math.max(10,Math.min(35,(previous.accuracy+current.accuracy)/2)))return null;
+ const rad=Math.PI/180,a=previous.lat*rad,b=current.lat*rad,l=(current.lng-previous.lng)*rad;return normal(Math.atan2(Math.sin(l)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(l))/rad);
+}
+function create(){let previous=null,heading=null,frame=null;return {update(fix){const value=course(previous,fix);if(!previous||value!==null||fix.at-previous.at>30000)previous=fix;if(value!==null)heading=value;return heading;},get heading(){return heading;},follow(map,fix,{zoom=17,tilt=35,reduced=false}={}){if(!map||!fix)return;const target=heading??0;if(frame!==null&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(frame);if(reduced||typeof requestAnimationFrame!=='function'||!map.moveCamera){map.moveCamera?.({center:{lat:fix.lat,lng:fix.lng},heading:target,zoom,tilt});if(!map.moveCamera)map.panTo?.({lat:fix.lat,lng:fix.lng});return;}const start=Number(map.getHeading?.())||0,change=delta(start,target),begin=performance.now();const tick=time=>{const p=Math.min(1,(time-begin)/450),ease=1-(1-p)**3;map.moveCamera({center:{lat:fix.lat,lng:fix.lng},zoom,tilt,heading:normal(start+change*ease)});if(p<1)frame=requestAnimationFrame(tick);else frame=null;};frame=requestAnimationFrame(tick);},stop(){if(frame!==null&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(frame);frame=null;}};}
+return {normal,delta,metres,course,create};
+});
