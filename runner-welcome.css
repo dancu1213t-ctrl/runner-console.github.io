@@ -1,0 +1,60 @@
+html.runner-welcome-open #dashboardScreen,html.runner-welcome-open body>footer{display:none!important}
+#runnerWelcome[hidden],#runnerWelcome [hidden]{display:none!important}
+#runnerWelcome{--rw-progress:0;min-height:100svh;background:#faf9f6;color:#191919;padding:clamp(20px,5vw,48px) 24px calc(28px + env(safe-area-inset-bottom));font-family:Manrope,system-ui,sans-serif}
+#runnerWelcome *{box-sizing:border-box}
+#runnerWelcome .rw-shell{max-width:520px;margin:auto}
+#runnerWelcome .rw-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;gap:16px}
+#runnerWelcome .rw-brand{font-size:23px;letter-spacing:-1px;font-weight:800}
+#runnerWelcome .rw-brand>span{color:#e86617}
+#runnerWelcome button,#runnerWelcome input{font:inherit}
+#runnerWelcome button{cursor:pointer}
+#runnerWelcome .rw-top button,#runnerWelcome .rw-vehicle button,#runnerWelcome .rw-back{border:0;background:transparent;color:#65615c;font-size:12px;font-weight:700;padding:12px 0}
+#runnerWelcome .rw-steps{display:flex;gap:6px;margin-bottom:30px}
+#runnerWelcome .rw-steps i{height:3px;flex:1;background:#e7e4df;border-radius:3px;transition:background .2s}
+#runnerWelcome .rw-steps .rw-step-active{background:#f87922}
+#runnerWelcome .rw-eyebrow{display:block;font-size:10px;letter-spacing:.16em;font-weight:800;color:#a65016;margin:0 0 15px}
+#runnerWelcome h1{font-size:clamp(39px,9vw,58px);font-weight:800;line-height:1.05;letter-spacing:-2.6px;margin:0 0 20px}
+#runnerWelcome .rw-intro{font-size:15px;line-height:1.65;color:#76706a;margin:0 0 27px}
+#runnerWelcome .rw-intro strong{color:#24211e;font-weight:800}
+#runnerWelcome .rw-metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5e1da;border-radius:20px;background:white;padding:24px 0}
+#runnerWelcome .rw-metrics>div{padding:0 22px;min-width:0}
+#runnerWelcome .rw-metrics>div+div{border-left:1px solid #eeeae5}
+#runnerWelcome .rw-metrics span,#runnerWelcome .rw-metrics small{display:block;color:#77716a;font-size:11px;line-height:1.6}
+#runnerWelcome .rw-metrics strong{display:block;font-size:32px;letter-spacing:-1px;font-weight:800;margin:5px 0}
+#runnerWelcome .rw-metric-note{font-size:10px;line-height:1.6;color:#8a837a;margin:10px 4px 24px}
+#runnerWelcome .rw-vehicle{display:flex;gap:14px;align-items:center;border-bottom:1px solid #e5e1da;padding:0 0 25px;margin-bottom:26px}
+#runnerWelcome .rw-vehicle-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#fff0e4;color:#a64e14;flex-shrink:0}
+#runnerWelcome .rw-vehicle-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#runnerWelcome .rw-vehicle>div{flex:1;min-width:0}
+#runnerWelcome .rw-vehicle small{font-size:9px;letter-spacing:.12em;color:#8c8277;font-weight:700}
+#runnerWelcome .rw-vehicle strong{display:block;font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+#runnerWelcome .rw-presence{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#runnerWelcome .rw-dot{width:9px;height:9px;border-radius:50%;background:#9e978d;box-shadow:0 0 0 5px #eeebe6;margin:0 6px}
+#runnerWelcome .rw-presence strong{font-size:14px;font-weight:800}
+#runnerWelcome .rw-presence p{font-size:12px;color:#837b72;margin:4px 0 0}
+#runnerWelcome .rw-slide{position:relative;display:flex;align-items:center;justify-content:center;height:68px;border-radius:36px;background:#1b1b1b;color:white;overflow:hidden;isolation:isolate;box-shadow:0 8px 22px #1919190d}
+#runnerWelcome .rw-slide>span:first-child{font-size:14px;font-weight:800;padding-left:38px}
+#runnerWelcome .rw-slide input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#runnerWelcome .rw-slide:has(input:focus-visible){outline:3px solid #ff8a35;outline-offset:4px}
+#runnerWelcome .rw-slide:has(input:disabled){opacity:.45}
+#runnerWelcome .rw-thumb{position:absolute;left:7px;top:7px;width:54px;height:54px;background:#ff822b;color:#171717;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:600;transform:translateX(calc(var(--rw-progress) * (min(520px, 100vw - 48px) - 68px)));pointer-events:none;will-change:transform}
+#runnerWelcome .rw-slide-hint{font-size:10px;color:#91877c;text-align:center;margin:10px 0 0}
+#runnerWelcome .rw-back{display:block;margin-top:-15px;margin-bottom:15px}
+#runnerWelcome .rw-camera{position:relative;height:230px;max-width:250px;margin:0 auto 15px;border:1px solid #e5e0d8;background:#f1eee8;border-radius:100px;overflow:hidden;display:grid;place-items:center}
+#runnerWelcome .rw-camera svg{width:145px;height:180px;fill:none;stroke:#baada0;stroke-width:1.8;stroke-linecap:round}
+#runnerWelcome .rw-camera video,#runnerWelcome .rw-camera img{position:absolute;width:100%;height:100%;object-fit:cover}
+#runnerWelcome .rw-camera video{transform:scaleX(-1)}
+#runnerWelcome .rw-camera-tip{text-align:center;font-size:11px;color:#8b8075;line-height:1.7;margin:0 0 18px}
+#runnerWelcome .rw-photo-actions{display:grid;gap:10px}
+#runnerWelcome .rw-primary{border:0;border-radius:16px;background:#ff822b;color:#171717;min-height:54px;font-size:14px;font-weight:800;padding:15px 20px;transition:opacity .15s,transform .15s}
+#runnerWelcome .rw-primary:active{transform:scale(.98)}
+#runnerWelcome button:disabled{opacity:.45;cursor:wait}
+#runnerWelcome .rw-file{display:block;position:relative;text-align:center;border:1px solid #ddd7cf;border-radius:14px;padding:14px;font-size:12px;font-weight:700;overflow:hidden;cursor:pointer}
+#runnerWelcome .rw-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#runnerWelcome #rwNotice{font-size:12px;line-height:1.6;color:#9b4c18;overflow-wrap:anywhere;margin:18px 0 0}
+#runnerWelcome #rwRetry{background:white;border:1px solid #ded7ce;padding:12px 22px;border-radius:12px;margin-top:12px}
+#runnerWelcome .rw-view{animation:rw-enter .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rw-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:800px){#runnerWelcome .rw-shell{padding:24px 0}#runnerWelcome .rw-top{margin-bottom:45px}}
+@media(max-width:370px){#runnerWelcome{padding-inline:18px}#runnerWelcome .rw-metrics>div{padding-inline:16px}#runnerWelcome .rw-metrics strong{font-size:28px}#runnerWelcome .rw-thumb{transform:translateX(calc(var(--rw-progress) * (100vw - 104px)))}}
+@media(prefers-reduced-motion:reduce){#runnerWelcome *,#runnerWelcome *::before{animation:none!important;transition:none!important}}
