@@ -29,3 +29,5 @@ jobs:
       - run: node tools/test-trip-sheets.cjs
 
       - run: node tools/test-weekly-earnings.cjs
+
+      - run: node tools/test-map-landmarks.cjs
