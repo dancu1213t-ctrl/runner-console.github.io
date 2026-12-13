@@ -1,0 +1,16 @@
+/* Presentation-only detail sheets. Never dismisses offers or changes trip actions. */
+(()=>{'use strict';
+function attach(dialog,sheet,parts){if(!dialog||!sheet||sheet.dataset.swipeSheet)return;sheet.dataset.swipeSheet='true';let collapsed=false,start=null,distance=0,pointer=null;
+const grip=document.createElement('button');grip.type='button';grip.className='trip-sheet-grip';grip.innerHTML='<i aria-hidden="true"></i><span>Hide details</span>';grip.setAttribute('aria-expanded','true');grip.setAttribute('aria-label','Hide details and focus on map');sheet.prepend(grip);
+const measure=()=>{if(collapsed)dialog.style.setProperty('--trip-dock-height',Math.ceil(sheet.getBoundingClientRect().height)+'px');};if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(sheet);
+const change=value=>{collapsed=value;dialog.classList.toggle('trip-sheet-collapsed',value);grip.setAttribute('aria-expanded',String(!value));grip.setAttribute('aria-label',value?'Show trip details':'Hide details and focus on map');grip.querySelector('span').textContent=value?'Show details':'Hide details';for(const p of parts())if(p){p.inert=value;p.setAttribute('aria-hidden',String(value));}sheet.style.removeProperty('--sheet-drag');measure();window.dispatchEvent(new Event('resize'));};
+grip.onclick=e=>{if(e.detail===0||Math.abs(distance)<12)change(!collapsed);distance=0;};
+grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;start={x:e.clientX,y:e.clientY};pointer=e.pointerId;distance=0;grip.setPointerCapture?.(e.pointerId);});
+grip.addEventListener('pointermove',e=>{if(pointer!==e.pointerId||!start)return;const dy=e.clientY-start.y,dx=e.clientX-start.x;if(Math.abs(dx)>Math.abs(dy))return;distance=dy;sheet.style.setProperty('--sheet-drag',Math.max(-18,Math.min(50,dy*.3))+'px');});
+const release=e=>{if(pointer!==e.pointerId)return;const amount=distance;pointer=null;start=null;sheet.style.removeProperty('--sheet-drag');if(amount>35)change(true);else if(amount<-35)change(false);};
+grip.addEventListener('pointerup',release);grip.addEventListener('pointercancel',()=>{pointer=null;start=null;distance=0;sheet.style.removeProperty('--sheet-drag');});
+new MutationObserver(()=>{if(!dialog.open){change(false);distance=0;}}).observe(dialog,{attributes:true,attributeFilter:['open']});
+}
+function mount(){const run=document.getElementById('runNavigation');attach(run,run?.querySelector('.rn-sheet'),()=>[run?.querySelector('.rn-sheet-scroll')]);const driver=document.getElementById('driverNavigation');const footer=driver?.querySelector('footer');if(footer&&!footer.querySelector('.trip-sheet-details')){const details=document.createElement('div');details.className='trip-sheet-details';for(const child of [...footer.children])if(child.id!=='navAction')details.append(child);footer.prepend(details);}attach(driver,footer,()=>[footer?.querySelector('.trip-sheet-details')]);const offer=document.getElementById('swiftRideMap');attach(offer,offer?.querySelector('.ride-offer-dock'),()=>[...offer.querySelectorAll('#rideOfferDetails,#ridePickupEstimate,#rideTripEstimate,.ride-extra')]);}
+window.SwiftTripSheets={mount};mount();
+})();

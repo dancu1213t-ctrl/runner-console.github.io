@@ -1,0 +1,22 @@
+/* Drag surfaces stay above the map; accept and finish controls remain reachable. */
+#runNavigation .trip-sheet-grip,#driverNavigation .trip-sheet-grip,#swiftRideMap .trip-sheet-grip{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:34px!important;height:34px;padding:5px 12px!important;margin:0!important;border:0!important;border-radius:18px 18px 0 0!important;background:transparent!important;color:#89918f!important;box-shadow:none!important;cursor:grab;touch-action:none;user-select:none;font:600 10px system-ui!important}
+.trip-sheet-grip i{display:block;width:36px;height:4px;border-radius:4px;background:#8d97924d}
+.trip-sheet-grip:active{cursor:grabbing}
+#runNavigation .rn-sheet:has(.trip-sheet-grip):before,#swiftRideMap .ride-offer-dock:has(.trip-sheet-grip):before{display:none}
+#runNavigation .rn-sheet,#driverNavigation footer,#swiftRideMap .ride-offer-dock{transform:translateY(var(--sheet-drag,0px))}
+#runNavigation .rn-sheet:has(.trip-sheet-grip){padding-top:0}
+#runNavigation .rn-sheet-scroll{transition:max-height .24s ease,opacity .16s ease}
+#runNavigation.trip-sheet-collapsed .rn-sheet-scroll{display:none!important}
+#runNavigation.trip-sheet-collapsed .rn-sheet{position:absolute;inset:auto 0 0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:160px!important;min-height:0!important;border-radius:22px 22px 0 0!important;flex:none!important;overflow:hidden!important}
+#runNavigation.trip-sheet-collapsed .rn-map-stage{position:absolute;inset:0 0 var(--trip-dock-height,125px);flex:1!important;height:auto!important}
+#runNavigation.trip-sheet-collapsed .rn-map-controls,#runNavigation.trip-sheet-collapsed .rn-map-modes{bottom:18px}
+#runNavigation.trip-sheet-collapsed .rn-actions{margin-top:0}
+#driverNavigation footer:has(.trip-sheet-grip){background:#f6f7f3;border-radius:20px 20px 0 0}
+#driverNavigation.trip-sheet-collapsed .trip-sheet-details{display:none!important}
+#swiftRideMap .ride-offer-dock:has(.trip-sheet-grip){padding-top:0}
+#swiftRideMap.trip-sheet-collapsed #rideOfferDetails,#swiftRideMap.trip-sheet-collapsed #ridePickupEstimate,#swiftRideMap.trip-sheet-collapsed #rideTripEstimate,#swiftRideMap.trip-sheet-collapsed .ride-extra{display:none!important}
+#swiftRideMap.trip-sheet-collapsed .ride-offer-dock{max-height:180px!important;overflow:hidden!important}
+#swiftRideMap.trip-sheet-collapsed[open]{grid-template-columns:1fr!important;grid-template-rows:minmax(155px,1fr) auto!important}
+#swiftRideMap.trip-sheet-collapsed header{right:16px}
+#swiftRideMap.trip-sheet-collapsed #rideTimedOffer{padding-top:4px;padding-bottom:8px}
+@media(prefers-reduced-motion:no-preference){#runNavigation .rn-sheet,#driverNavigation footer,#swiftRideMap .ride-offer-dock{transition:transform .18s ease-out}#runNavigation.trip-sheet-collapsed .rn-map-stage{animation:map-focus-in .2s ease-out}@keyframes map-focus-in{from{opacity:.85}to{opacity:1}}}

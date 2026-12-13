@@ -1,0 +1,15 @@
+/* Prefer natural OS voices; no paid TTS service or bundled voice recording. */
+(()=>{'use strict';let choices=[],selected='';try{selected=localStorage.getItem('swiftshop.navigation.voice')||'';}catch{}
+const synth=window.speechSynthesis;
+function score(v){return (/natural|enhanced|premium|neural/i.test(v.name)?100:0)+(/google.*(?:US|UK).*English|samantha|ava|daniel|jenny|aria|guy|serena/i.test(v.name)?50:0)+(/^en-(US|GB)$/i.test(v.lang)?15:0)+(v.default?5:0);}
+function refresh(){choices=(synth?.getVoices?.()||[]).filter(v=>/^en(?:-|_|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a));}
+function picked(){refresh();return choices.find(v=>v.voiceURI===selected)||choices[0]||null;}
+function speak(text){if(!synth||!String(text||'').trim()||document.hidden)return false;try{const u=new SpeechSynthesisUtterance(String(text));const voice=picked();if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-US';u.rate=1;u.pitch=1;u.volume=1;synth.cancel();synth.speak(u);return true;}catch{return false;}}
+const dialog=document.createElement('dialog');dialog.id='navigationVoiceSettings';dialog.innerHTML='<header><h2>Navigation voice</h2><button type="button" aria-label="Close voice settings">×</button></header><p>Choose the clearest English voice available on this device. Enhanced voices may need to be downloaded in your phone’s system settings.</p><label>Voice<select></select></label><button type="button" data-test>Hear preview</button><p data-voice-note role="status"></p>';document.body.append(dialog);dialog.querySelector('header button').onclick=()=>{synth?.cancel();dialog.close();};dialog.querySelector('[data-test]').onclick=()=>{const ok=speak('In one hundred metres, turn right. Then continue straight to your destination.');dialog.querySelector('[data-voice-note]').textContent=ok?'If you hear nothing, check your device sound and navigation sound settings.':'Spoken navigation is unavailable in this browser.';};
+function fill(){refresh();const select=dialog.querySelector('select');select.replaceChildren();const auto=document.createElement('option');auto.value='';auto.textContent='Automatic · best available';select.append(auto);for(const v of choices){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' · '+v.lang;select.append(o);}select.value=selected;}
+dialog.querySelector('select').onchange=e=>{selected=e.target.value;try{localStorage.setItem('swiftshop.navigation.voice',selected);}catch{}};
+function open(){fill();if(!dialog.open)dialog.showModal();}
+synth?.addEventListener?.('voiceschanged',()=>{refresh();if(dialog.open)fill();});refresh();
+function mount(){for(const id of ['dutyMenuDialog','rideDutyMenuDialog']){const nav=document.getElementById(id)?.querySelector('nav');if(!nav||nav.querySelector('[data-navigation-voice]'))continue;const b=document.createElement('button');b.type='button';b.dataset.navigationVoice='';b.textContent='Navigation voice';b.onclick=()=>{nav.closest('dialog').close();open();};nav.append(b);}}
+window.SwiftNavigationVoice={speak,open,refresh};setInterval(mount,2000);mount();
+})();
