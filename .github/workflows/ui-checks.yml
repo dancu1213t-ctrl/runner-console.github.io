@@ -20,3 +20,5 @@ jobs:
       - run: node tools/test-runner-welcome.cjs
 
       - run: node tools/test-runner-shift-home.cjs
+
+      - run: node tools/test-runner-offer-timer.cjs

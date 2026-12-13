@@ -1,0 +1,33 @@
+begin;
+do $$
+declare u uuid;z text;k text:='offer-test-'||gen_random_uuid()::text;k2 text:=k||'-withdrawn';k3 text:=k||'-accepted';r jsonb;e timestamptz;d bigint;baseline bigint;
+begin
+ select p.id,w.zone_id into u,z from public.profiles p join public.swift_worker_zones w on w.user_id=p.id join public.runner_profile_photos f on f.runner_id=p.id where p.active and p.role='runner' and not exists(select 1 from public.swift_worker_applications a where a.user_id=p.id and a.kind='driver' and a.status='approved') limit 1;
+ if u is null then raise exception 'Runner fixture unavailable';end if;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ delete from swift_runner_offer_private.offers where runner_id=u;
+ insert into swift_runner_shift_private.shifts(runner_id,shift_day,started_at,ends_at) values(u,(now() at time zone 'America/Belize')::date,now(),now()+interval '1 hour') on conflict(runner_id,shift_day) do update set started_at=excluded.started_at,ends_at=excluded.ends_at;
+ perform public.set_runner_dispatch_active(true);
+ insert into public.orders(order_id,customer_name,status,active_status,runner_pay,zone_id) values(k,'Countdown regression','Ready','Unassigned',3.5,z),(k2,'Withdrawal regression','Ready','Unassigned',3.5,z),(k3,'Acceptance regression','Ready','Unassigned',3.5,z);
+ select count(*) into baseline from public.runner_run_declines where runner_id=u;
+ r:=public.swift_runner_offer(k);e:=(r->>'expires_at')::timestamptz;
+ if r->>'outcome'<>'pending' or e-(r->>'presented_at')::timestamptz<>interval '45 seconds' then raise exception 'Offer deadline failed';end if;
+ r:=public.swift_runner_offer(k);if (r->>'expires_at')::timestamptz<>e then raise exception 'Refresh reset the offer deadline';end if;
+ update swift_runner_offer_private.offers set expires_at=clock_timestamp()-interval '1 second' where runner_id=u and order_id=k;
+ begin perform public.claim_run(k);raise exception 'Late acceptance allowed';exception when others then if sqlerrm not like 'The 45-second offer has expired%' then raise;end if;end;
+ r:=public.swift_runner_offer(k);if r->>'outcome'<>'timed_out' then raise exception 'Timeout not recorded';end if;
+ perform public.swift_runner_offer(k);perform swift_runner_offer_private.expire();
+ select count(*) into d from public.runner_run_declines where runner_id=u;
+ if d<>baseline+1 then raise exception 'Timeout must count once';end if;
+ if (public.swift_runner_home()->>'declined')::bigint<>d then raise exception 'Profile decline total mismatch';end if;
+ perform public.swift_runner_offer(k2);update public.orders set status='Cancelled' where order_id=k2;perform swift_runner_offer_private.expire();
+ r:=public.swift_runner_offer(k2);if r->>'outcome'<>'withdrawn' then raise exception 'Unavailable offer not withdrawn';end if;
+ select count(*) into d from public.runner_run_declines where runner_id=u;if d<>baseline+1 then raise exception 'Withdrawn offer penalized';end if;
+ perform public.swift_runner_offer(k3);perform public.claim_run(k3);perform swift_runner_offer_private.expire();
+ r:=public.swift_runner_offer(k3);if r->>'outcome'<>'accepted' then raise exception 'Timely acceptance failed';end if;
+ select count(*) into d from public.runner_run_declines where runner_id=u;if d<>baseline+1 then raise exception 'Accepted offer penalized';end if;
+ perform set_config('request.jwt.claim.sub','',true);
+ begin perform public.swift_runner_offer(k);raise exception 'Anonymous offer access allowed';exception when others then if sqlerrm<>'Approved runner access required' then raise;end if;end;
+end $$;
+select 'PASS 45s deadline, refresh persistence, late-claim rejection, one decline, withdrawal, timely acceptance and profile totals' as result;
+rollback;

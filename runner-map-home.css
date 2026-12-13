@@ -78,3 +78,23 @@ html.runner-map-open #dashboardScreen,html.runner-map-open body>footer,html.runn
 #runNavigation.rn-offer .rn-payment{background:#3d3024;color:#edbe8e;border-color:#705137}
 #runNavigation.rn-offer .rn-payment.is-paid{background:#213a2d;color:#a5dab7;border-color:#375947}
 #runNavigation.rn-offer .rn-actions #rnDecline{background:#252a2f;color:#e5e8e9;border-color:#ffffff20}
+/* Keep the runner identity card in the otherwise empty map footer area. */
+#runnerMapHome footer.duty-online-card{display:block!important;z-index:2;min-height:156px}
+#runnerMapHome .duty-runner-identity{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff10;padding-bottom:12px;margin-bottom:12px}
+#runnerMapHome #dutyRunnerName{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+#runnerMapHome #dutyRunnerRating{font-size:11px;color:#cce0cf;white-space:nowrap}
+#runnerMapHome #dutyMap{bottom:180px}
+#runnerMapHome #dutyMapNotice{bottom:calc(198px + env(safe-area-inset-bottom))}
+#runnerMapHome .duty-map-side{bottom:calc(255px + env(safe-area-inset-bottom))}
+#runNavigation.rn-offer #rnDecline,#runNavigation.rn-offer #rnAction,#runNavigation.rn-offer #rnClose{display:none!important}
+#runNavigation.rn-offer .rn-actions{display:flex;flex-wrap:nowrap}
+#runNavigation.rn-offer .rn-slide{width:100%;flex:1}
+#runNavigation .rn-offer-countdown{padding:9px 20px 0;background:#181b1f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;color:#c3c9cb;font:600 10px Manrope,system-ui,sans-serif}
+#runNavigation .rn-offer-countdown[hidden]{display:none}
+#runNavigation .rn-offer-countdown [data-offer-time]{color:#ffb278;font-weight:800}
+#runNavigation .rn-countdown-track{height:4px;width:100%;background:#ffffff12;border-radius:4px;overflow:hidden}
+#runNavigation .rn-countdown-track i{display:block;width:100%;height:100%;background:#ff852d;transform-origin:left;transform:scaleX(var(--offer-left,1));transition:transform .1s linear}
+#runNavigation .rn-slide:has(input:disabled){opacity:.5}
+@media(min-width:900px){#runnerMapHome #dutyMap{bottom:0}#runnerMapHome #dutyMapNotice{bottom:235px}#runnerMapHome .duty-map-side{bottom:255px}}
+
+#runnerMapHome .duty-status-line{display:flex;align-items:center;gap:9px}

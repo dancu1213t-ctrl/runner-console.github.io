@@ -23,7 +23,7 @@ async function main(){
  }
  assert.equal((await tryRide({changed:true})).writes,0,'Changed fares never submit');assert.equal((await tryRide({stale:true})).writes,0,'Stale requests never submit');assert.equal((await tryRide({offline:true})).writes,0,'Offline acceptance never submits');assert.equal((await tryRide()).writes,1);
  const timeout=await tryRide({fail:true});assert.equal(timeout.writes,1,'A timeout must never retry a mutation');assert.equal(timeout.refreshes,1);assert.match(timeout.message,/Check Active rides after reconnecting/);
- const decideSource=run.slice(run.indexOf('async function runCall('),run.indexOf("$('rnAction').onclick=()=>decide"));
+ const decideSource=run.slice(run.indexOf('async function runCall('),run.indexOf("$('rnAction').onclick="));
  async function tryRun({gpsDenied=false,changed=false,offline=false}={}){
   const nodes=new Map(),node=()=>({textContent:'Accept run',disabled:false}),$=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};let writes=0,gps=0;
   const order={order_id:'a',status:'Ready',runner_pay:3.5,swift_tip_cents:0,is_paid:false,customer_total:10};const fresh={...order,assigned_runner_id:null,runner_pay:changed?5:3.5};
@@ -33,3 +33,6 @@ async function main(){
  assert.equal((await tryRun({gpsDenied:true})).writes,1,'GPS failure must not block acceptance');assert.equal((await tryRun({changed:true})).writes,0,'Changed run pay must not be accepted');assert.equal((await tryRun({offline:true})).writes,0);const accepted=await tryRun();assert.equal(accepted.gps,0);assert.equal(accepted.writes,1);
  console.log('PASS: offline protection, duplicate action suppression, failed-action unlock, nonblocking totals, deduplication, latest-row hydration, cache reuse, account isolation, stale/changed offer rejection, GPS denial and timeout recovery without repeated mutations.');
 }main().catch(e=>{console.error(e);process.exitCode=1});
+
+
+
