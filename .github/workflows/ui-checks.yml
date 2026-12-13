@@ -31,3 +31,6 @@ jobs:
       - run: node tools/test-weekly-earnings.cjs
 
       - run: node tools/test-map-landmarks.cjs
+      - run: node tools/test-map-studio.cjs
+
+

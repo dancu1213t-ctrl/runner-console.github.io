@@ -185,7 +185,9 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
 <link rel="stylesheet" href="support-requests.css?v=20261028">
 <script defer src="support-requests.js?v=tiers20261212"></script>
 <script defer src="private-push-test.js?v=20261028b"></script>
-<link rel="stylesheet" href="offer-quality.css?v=quality20261211"><script src="offer-quality.js?v=quality20261211"></script><link rel="stylesheet" href="swiftdriver-brand.css?v=swiftdriver20261211"><link rel="stylesheet" href="map-landmarks.css?v=landmarks20261213"><script src="map-landmarks-data.js?v=landmarks20261213"></script><script src="map-landmarks.js?v=landmarks20261213"></script></head>
+<link rel="stylesheet" href="offer-quality.css?v=quality20261211"><script src="offer-quality.js?v=quality20261211"></script><link rel="stylesheet" href="swiftdriver-brand.css?v=swiftdriver20261211"><link rel="stylesheet" href="map-landmarks.css?v=landmarks20261213"><script src="map-landmarks-data.js?v=landmarks20261213"></script><script src="map-landmarks.js?v=mapstudio20261213"></script>
+<link rel="stylesheet" href="shared-map-features.css?v=mapstudio20261213">
+<script src="shared-map-features.js?v=mapstudio20261213"></script></head>
 <body class="text-slate-800 min-h-screen selection:bg-emerald-600 selection:text-white">
   <div class="orb w-80 h-80 bg-orange-300 -top-24 -left-24"></div><div class="orb w-96 h-96 bg-amber-200 -bottom-48 -right-20"></div>
 
@@ -423,7 +425,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
  let selected='',role='',moving=false;
  const oldTab=window.switchTab;window.SwiftLegacyOrderTab=oldTab;
  function allowed(){return currentProfile?.role==='admin'?['dispatch','available','rides','payments','team','merchantRequests','merchantFees','reports','applications']:currentProfile?.role==='driver'?['rides','scan','profile']:['available','active','scan','history','earnings','profile'];}
- function renderNav(){nav.replaceChildren();for(const page of allowed()){const button=document.createElement('button');button.type='button';button.dataset.page=page;button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[page]||icons.payments)+'</svg>';const label=document.createElement('span');label.textContent=page==='scan'?'Payments & handoff':page==='payments'?'Payments':page==='profile'?'Profile':page==='applications'?'Applications':page==='rides'?'Rides':page==='available'?'Available':page==='active'?'Active':page==='history'?'History':page==='earnings'?'Earnings':page==='dispatch'?'Orders':page==='merchantRequests'?'Merchant requests':page==='merchantFees'?'Merchant commission':page==='reports'?'Reports':'Team';button.append(label);button.onclick=()=>navigate(page,true);nav.append(button);}}
+ function renderNav(){nav.replaceChildren();for(const page of allowed()){const button=document.createElement('button');button.type='button';button.dataset.page=page;button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[page]||icons.payments)+'</svg>';const label=document.createElement('span');label.textContent=page==='scan'?'Payments & handoff':page==='payments'?'Payments':page==='profile'?'Profile':page==='applications'?'Applications':page==='rides'?'Rides':page==='available'?'Available':page==='active'?'Active':page==='history'?'History':page==='earnings'?'Earnings':page==='dispatch'?'Orders':page==='merchantRequests'?'Merchant requests':page==='merchantFees'?'Merchant commission':page==='reports'?'Reports':'Team';button.append(label);button.onclick=()=>navigate(page,true);nav.append(button);}if(currentProfile?.role==='admin'){const studio=document.createElement('button');studio.type='button';studio.textContent='Map studio';studio.onclick=()=>window.SwiftMapStudio?.open();nav.append(studio);}}
  function navigate(page,push=false){if(!currentProfile)return;if(!allowed().includes(page))page=allowed()[0];selected=page;document.documentElement.dataset.workspaceRole=currentProfile.role;document.documentElement.dataset.workspacePage=page;document.querySelectorAll('[data-admin-section]').forEach(p=>p.hidden=p.dataset.adminSection!==page);window.dispatchEvent(new CustomEvent('swift-workspace-page',{detail:{page}}));
   nav.querySelectorAll('button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   title.textContent=pages[page][0];subtitle.textContent=pages[page][1];
@@ -829,8 +831,9 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 </script><style>
 #serviceZoneDialog{padding:22px!important;width:min(900px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;margin:auto!important}#serviceZoneDialog h2{font-size:20px;font-weight:600}#serviceZoneDialog p{font-size:12px;line-height:1.7;color:#73806e;margin:12px 0}.zone-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.zone-tools input{width:240px!important;margin:0!important}.zone-tools button{border:1px solid #dfe6dc;border-radius:7px;padding:9px 12px;font-size:12px;background:#fff;color:#354936}#serviceZoneMap{height:400px;min-height:260px;background:#f0f3ed;border-radius:9px}#serviceZoneMap button{all:revert}#zoneSave{background:#354936;color:#fff}#zoneNotice{overflow-wrap:anywhere}
 </style><script src="merchant-admin-requests.js?v=20261009"></script><link rel="stylesheet" href="merchant-management.css?v=20261009"><footer style="text-align:center;padding:18px;font:12px system-ui"><a href="privacy.html">Privacy</a> · <a href="delete-account.html">Account &amp; data deletion</a></footer>
+<script src="admin-map-studio.js?v=mapstudio20261213"></script>
 </body></html>
-<link rel="stylesheet" href="navigation-voice.css?v=sheets20261212"><script src="navigation-voice.js?v=sheets20261212"></script><link rel="stylesheet" href="driver-navigation.css?v=quality20261211"><script src="driver-navigation.js?v=landmarks20261213"></script><script src="team-ui.js?v=orders2"></script>
+<link rel="stylesheet" href="navigation-voice.css?v=sheets20261212"><script src="navigation-voice.js?v=sheets20261212"></script><link rel="stylesheet" href="driver-navigation.css?v=quality20261211"><script src="driver-navigation.js?v=mapstudio20261213"></script><script src="team-ui.js?v=orders2"></script>
 <script src="team-notifications.js?v=slim20261211a"></script>
 
 <script src="runner-receipts.js?v=orders2"></script>
@@ -843,7 +846,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 <script src="merchant-order-fees.js?v=launch20261025"></script>
 
 <script src="runner-heading.js?v=20261212"></script><link rel="stylesheet" href="runner-welcome.css?v=20261212"><script src="runner-welcome.js?v=weekly15-20261213"></script>
-<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="runner-offer-timer.js?v=driverduty20261212"></script><script src="run-navigation.js?v=landmarks20261213"></script>
+<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="runner-offer-timer.js?v=driverduty20261212"></script><script src="run-navigation.js?v=mapstudio20261213"></script>
 
 
 
@@ -862,3 +865,4 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 
 <link rel="stylesheet" href="runner-map-home.css?v=offer45-20261212"><script src="runner-map-home.js?v=landmarks20261213"></script>
 <link rel="stylesheet" href="driver-welcome.css?v=driverduty20261212"><link rel="stylesheet" href="driver-map-home.css?v=driverduty20261212"><script src="driver-welcome.js?v=weekly15-20261213"></script><script src="driver-map-home.js?v=landmarks20261213"></script><script src="ride-offer-gestures.js?v=driverduty20261212"></script><script src="driver-offer.js?v=driverduty20261212"></script><link rel="stylesheet" href="worker-tiers.css?v=driverduty20261212"><script src="worker-tiers.js?v=driverduty20261212"></script><link rel="stylesheet" href="trip-sheets.css?v=paidguard20261213"><script src="trip-sheets.js?v=paidguard20261213"></script>
+
