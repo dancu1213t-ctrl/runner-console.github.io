@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded',syncDriverSlide);
 <link rel="stylesheet" href="release-health.css?v=20261028">
 <script defer src="release-health.js?v=swiftdriver20261211"></script>
 <link rel="stylesheet" href="support-requests.css?v=20261028">
-<script defer src="support-requests.js?v=verified20261028b"></script>
+<script defer src="support-requests.js?v=tiers20261212"></script>
 <script defer src="private-push-test.js?v=20261028b"></script>
 <link rel="stylesheet" href="offer-quality.css?v=quality20261211"><script src="offer-quality.js?v=quality20261211"></script><link rel="stylesheet" href="swiftdriver-brand.css?v=swiftdriver20261211"></head>
 <body class="text-slate-800 min-h-screen selection:bg-emerald-600 selection:text-white">
@@ -525,7 +525,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
   finally{sending=false;if(token!==sequence&&!desiredOnline&&currentProfile?.role==='driver')rpc('swiftride_presence',{p_online:false}).catch(()=>{});}
  }
 
- function receivePosition(pos,token){if(token!==sequence||!online)return;if(pos.coords.accuracy>200){notice('Finding a precise location… Enable precise GPS or move outdoors.');return;}const at=Number(pos.timestamp);if(!Number.isFinite(at)||Date.now()-at>60000||(position&&at<position.at))return;position={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy,at};if(Date.now()-lastSent>10000)publish().then(refresh);}
+ function receivePosition(pos,token){if(token!==sequence||!online)return;if(pos.coords.accuracy>200){notice('Finding a precise location… Enable precise GPS or move outdoors.');return;}const at=Number(pos.timestamp);if(!Number.isFinite(at)||Date.now()-at>60000||(position&&at<position.at))return;position={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy,heading:pos.coords.heading,speed:pos.coords.speed,at};window.dispatchEvent(new CustomEvent('swift-driver-gps',{detail:position}));if(Date.now()-lastSent>10000)publish().then(refresh);}
  function gpsError(err,token){if(token!==sequence)return;if(err.code===1){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;clearInterval(locationTimer);locationTimer=null;notice('Still online for ride alerts. GPS permission is blocked; allow location and tap Refresh GPS to appear nearby.');}else notice('Still online for ride alerts · Reconnecting GPS…');}
  $('driverRetryGPS').onclick=()=>{if(desiredOnline){startOnline(false).catch(e=>notice(e.message));}else $('rideOnline').onclick();};
  function sample(){if(!online||sampling)return;const token=sequence;sampling=true;navigator.geolocation.getCurrentPosition(pos=>{sampling=false;receivePosition(pos,token);},err=>{sampling=false;gpsError(err,token);},{enableHighAccuracy:true,timeout:12000,maximumAge:0});}
@@ -550,7 +550,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
   $('rideCount').textContent=list.length+' ride'+(list.length===1?'':'s');
   $('rideRows').innerHTML=list.map(r=>{
    let actions='';const action=(value,label)=>'<button type="button" data-action="'+value+'" data-id="'+safe(r.id)+'">'+label+'</button>';
-   if(!admin&&r.status==='requested')actions=action('accept','Accept ride')+action('cancel','Cancel ride');
+   if(!admin&&r.status==='requested')actions=action('accept','View ride offer');
    if(!admin&&r.driver_id===currentUser?.id){if(r.status==='accepted')actions=action('arrived','I have arrived');if(r.status==='arrived')actions=action('in_progress','Start ride');if(r.status==='in_progress')actions=action('completed','Complete ride');}
    if(admin&&['requested','accepted','arrived'].includes(r.status))actions=action('cancel','Cancel ride');
    const fresh=r.driver_online&&r.location_updated_at&&Date.now()-new Date(r.location_updated_at).getTime()<90000;
@@ -564,7 +564,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
  async function readRides(){
   if(!currentUser||!['admin','driver'].includes(currentProfile?.role)||loading)return;
   loading=true;const version=++requestVersion,user=currentUser.id;
-  try{const data=await rpc('swiftride_queue_priced');if(version!==requestVersion||currentUser?.id!==user)return;rows=window.SwiftWorkerRegions?.filterOrders(data||[])||data||[];if(currentProfile?.role==='driver'){try{const daily=await rpc('swiftride_commission_today');if(version===requestVersion&&currentUser?.id===user){commissionSummary=daily;commissionSummaryAt=Date.now();}if(version===requestVersion&&currentUser?.id===user)$('rideCommissionToday').textContent='Today (Belize): '+daily.completedRides+' completed rides · Commission BZD $'+Number(daily.commissionPaid).toFixed(2)+' / $5.00'+(Number(daily.commissionRemaining)===0?' · Further rides today are commission-free.':'');}catch{commissionSummary=null;$('rideCommissionToday').textContent='Daily commission summary unavailable. Final commission is recorded on completion.';}}else $('rideCommissionToday').textContent='';const offered=rows.filter(r=>r.status==='requested');const hasNew=offered.some(r=>!knownRides.has(r.id));offered.forEach(r=>knownRides.add(r.id));
+  try{const data=await rpc('swiftride_queue_priced');if(version!==requestVersion||currentUser?.id!==user)return;rows=window.SwiftWorkerRegions?.filterOrders(data||[])||data||[];if(currentProfile?.role==='driver'){try{const daily=await rpc('swiftride_commission_today');if(version===requestVersion&&currentUser?.id===user){commissionSummary=daily;commissionSummaryAt=Date.now();}if(version===requestVersion&&currentUser?.id===user)$('rideCommissionToday').textContent='Today (Belize): '+daily.completedRides+' completed rides · Commission BZD $'+Number(daily.commissionPaid).toFixed(2)+' / $5.00'+(Number(daily.commissionRemaining)===0?' · Further rides today are commission-free.':'');}catch{commissionSummary=null;$('rideCommissionToday').textContent='Daily commission summary unavailable. Final commission is recorded on completion.';}}else $('rideCommissionToday').textContent='';const offered=rows.filter(r=>r.status==='requested'&&!window.SwiftDriverOffer?.resolved(r.id));const hasNew=offered.some(r=>!knownRides.has(r.id));offered.forEach(r=>knownRides.add(r.id));
    if(!firstRideLoad&&hasNew&&online&&currentProfile?.role==='driver'){triggerLoudAlarm();toast('New ride request. Open Rides to review it.');}firstRideLoad=false;
    if(!online||!offered.length)stopLoudAlarm();draw();if(!online)notice(currentProfile.role==='admin'?'Ride requests and driver progress update every 5 seconds.':'Go online when you are ready to take rides.');window.SwiftDriverNavigation?.sync(rows,currentUser?.id,currentProfile?.role);if(rideMapDialog.open)showMap(mapId,false);else if(!document.getElementById('driverNavigation')?.open&&online&&currentProfile?.role==='driver'&&offered.length&&window.swiftDriverOfferSeen!==offered[0].id){window.swiftDriverOfferSeen=offered[0].id;showMap(offered[0].id,true);}}
   catch(e){notice(/swiftride|schema cache|does not exist/i.test(e.message)?'Rides setup is pending. Run SwiftRide-setup.sql in Supabase, then refresh.':'Could not load rides: '+e.message);}
@@ -575,6 +575,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
   const btn=event.target.closest('button');if(!btn)return;
   if(btn.dataset.navigate){window.SwiftDriverNavigation?.open(rows.find(r=>r.id===btn.dataset.navigate),true);return;}if(btn.dataset.map){showMap(btn.dataset.map,true);return;}
   if(!btn.dataset.action)return;
+  if(currentProfile?.role==='driver'&&btn.dataset.action==='accept'){showMap(btn.dataset.id,true);return;}
   if(btn.dataset.action==='cancel'&&!confirm('Cancel this ride request?'))return;
   await performRideAction(btn.dataset.id,btn.dataset.action,btn);
  };
@@ -589,9 +590,10 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
     if(!latest||!displayed||latest.status!==displayed.status)throw Error('This request has changed. Review the refreshed ride before continuing.');
     if(action==='accept'&&JSON.stringify(latest.pricing)!==JSON.stringify(displayed.pricing))throw Error('The fare has changed. Review the refreshed amount before accepting.');
    }
+   if(action==='accept'&&!window.SwiftDriverOffer?.canAccept)throw Error('Wait for an eligible offer timer before accepting.');
    if(action==='accept'||action==='in_progress')window.SwiftDriverNavigation?.primeVoice();
    btn.textContent=action==='accept'?'Accepting…':'Updating…';$('rideOfferStatus').textContent='Saving your request…';
-   await rpc('swiftride_action_priced',{p_id:id,p_action:action});stopLoudAlarm();if(action==='accept')$('rideFilter').value='mine';if(rideMapDialog.open)rideMapDialog.close();
+   await rpc('swiftride_action_priced',{p_id:id,p_action:action});stopLoudAlarm();if(action==='accept'){$('rideFilter').value='mine';window.SwiftDriverOffer?.accepted(id);}if(rideMapDialog.open)rideMapDialog.close();
   });await refresh(true);}
   catch(e){await refresh(true);const uncertain=/abort|timeout|fetch|network/i.test(e.message||'');const message=uncertain?'Connection interrupted. Check Active rides after reconnecting before trying again.':e.message;notice(message);$('rideOfferStatus').textContent=message;}
   finally{rideActionBusy=false;btn.disabled=false;btn.textContent=original;$('rideOfferActions').querySelectorAll('input,button').forEach(i=>i.disabled=false);}
@@ -609,6 +611,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
  async function showMap(id,open){
   mapId=id;const r=rows.find(x=>x.id===id);if(!r){if(rideMapDialog.open)rideMapDialog.close();return;}
   const offered=currentProfile?.role==='driver'&&r.status==='requested';
+  if(offered&&window.SwiftDriverOffer?.resolved(id)){if(rideMapDialog.open)rideMapDialog.close();return;}
   $('rideOfferTitle').textContent=offered?'Your next ride':'Ride details';rideMapDialog.classList.toggle('is-ride-offer',offered);
   $('rideOfferDetails').innerHTML='<div class="offer-customer"><span>'+safe(r.customer_name)+'</span><small>#'+safe(r.id.slice(0,8))+'</small></div><div class="offer-route"><div><b>A</b><p><small>Pickup</small>'+safe(r.pickup_label)+'</p></div><div><b>B</b><p><small>Destination</small>'+safe(r.dropoff_label)+'</p></div></div>'+driverFareCard(r);
   const fare=$('rideOfferDetails').querySelector('.ride-money');
@@ -617,6 +620,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
   if(id!==$('rideTripEstimate').dataset.ride){$('rideTripEstimate').dataset.ride=id;$('rideTripEstimate').textContent='Calculating trip route…';}
   if($('rideOfferActions').dataset.signature!==id+':'+r.status){$('rideOfferActions').dataset.signature=id+':'+r.status;$('rideOfferStatus').textContent='';$('rideOfferActions').innerHTML=offered?'<button type="button" data-offer-action="cancel">Decline</button><button type="button" data-offer-action="accept">Accept ride</button>':'';}
 
+  window.SwiftDriverOffer?.sync(r,offered);
   if(open&&!rideMapDialog.open){rideMapDialog.showModal();lockRidePage();}if(!rideMapDialog.open)return;
   const ownFix=typeof position!=='undefined'&&position&&Date.now()-position.at<60000?position:null;
   if(!ownFix){pickupEstimateVersion++;pickupEstimateKey='';$('ridePickupEstimate').textContent='Enable fresh GPS for pickup time';}
@@ -626,7 +630,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
    await loadGoogleMaps();
    const [{Map},{AdvancedMarkerElement,PinElement},{LatLngBounds}]=await Promise.all(['maps','marker','core'].map(x=>google.maps.importLibrary(x)));
    if(version!==mapVersion||!rideMapDialog.open)return;
-   if(!map)map=new Map($('rideMapCanvas'),{center:{lat:r.pickup_lat,lng:r.pickup_lng},zoom:14,mapId:'DEMO_MAP_ID',streetViewControl:false,mapTypeControl:false});
+   if(!map)map=new Map($('rideMapCanvas'),{center:{lat:r.pickup_lat,lng:r.pickup_lng},zoom:14,mapId:'DEMO_MAP_ID',renderingType:'VECTOR',colorScheme:'DARK',streetViewControl:false,mapTypeControl:false});
    markers.forEach(m=>m.map=null);markers=[];const bounds=new LatLngBounds();
    function pin(lat,lng,label,color){const position={lat:Number(lat),lng:Number(lng)};const marker=new AdvancedMarkerElement({map,position,title:label});marker.append(new PinElement({glyphText:label,background:color,borderColor:color,glyphColor:'#fff'}));markers.push(marker);bounds.extend(position);}
    pin(r.pickup_lat,r.pickup_lng,'A','#e9782b');pin(r.dropoff_lat,r.dropoff_lng,'B','#344b39');
@@ -636,7 +640,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
    const signature=[r.id,r.pickup_lat,r.pickup_lng,r.dropoff_lat,r.dropoff_lng].join(',');
    if(signature!==roadSignature){roadSignature=signature;const roadToken=++roadVersion;roadLines.forEach(l=>l.setMap(null));
     roadLines=[new google.maps.Polyline({map,path:[{lat:r.pickup_lat,lng:r.pickup_lng},{lat:r.dropoff_lat,lng:r.dropoff_lng}],strokeOpacity:0,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:'#191919',strokeOpacity:1,scale:3},repeat:'14px',offset:'0'}]})];
-    google.maps.importLibrary('routes').then(async({Route})=>{const {routes}=await Route.computeRoutes({origin:{lat:r.pickup_lat,lng:r.pickup_lng},destination:{lat:r.dropoff_lat,lng:r.dropoff_lng},travelMode:'DRIVING',fields:['path','durationMillis','distanceMeters']});if(roadToken!==roadVersion||!routes?.length)return;roadLines.forEach(l=>l.setMap(null));roadLines=routes[0].createPolylines({strokeColor:'#191919',strokeWeight:5});roadLines.forEach(l=>{l.setOptions({strokeColor:'#191919',strokeWeight:6});l.setMap(map);});document.getElementById('rideRoadNote').textContent='Road route shown.';$('rideTripEstimate').textContent=Number.isFinite(routes[0].durationMillis)&&Number.isFinite(routes[0].distanceMeters)?Math.max(1,Math.ceil(routes[0].durationMillis/60000))+' min · '+(routes[0].distanceMeters/1000).toFixed(1)+' km passenger trip':'Trip estimate unavailable';}).catch(()=>{if(roadToken===roadVersion){$('rideTripEstimate').textContent='Trip estimate unavailable';document.getElementById('rideRoadNote').textContent='Dotted line is an A-to-B guide, not a road route. Enable Routes API for road routing.';}});
+    google.maps.importLibrary('routes').then(async({Route})=>{const {routes}=await Route.computeRoutes({origin:{lat:r.pickup_lat,lng:r.pickup_lng},destination:{lat:r.dropoff_lat,lng:r.dropoff_lng},travelMode:'DRIVING',fields:['path','durationMillis','distanceMeters']});if(roadToken!==roadVersion||!routes?.length)return;roadLines.forEach(l=>l.setMap(null));roadLines=routes[0].createPolylines({strokeColor:'#f3c7a5',strokeWeight:5});roadLines.forEach(l=>{l.setOptions({strokeColor:'#f3c7a5',strokeWeight:6});l.setMap(map);});document.getElementById('rideRoadNote').textContent='Road route shown.';$('rideTripEstimate').textContent=Number.isFinite(routes[0].durationMillis)&&Number.isFinite(routes[0].distanceMeters)?Math.max(1,Math.ceil(routes[0].durationMillis/60000))+' min · '+(routes[0].distanceMeters/1000).toFixed(1)+' km passenger trip':'Trip estimate unavailable';}).catch(()=>{if(roadToken===roadVersion){$('rideTripEstimate').textContent='Trip estimate unavailable';document.getElementById('rideRoadNote').textContent='Dotted line is an A-to-B guide, not a road route. Enable Routes API for road routing.';}});
    }
    $('rideMapNotice').textContent='A: Pickup · B: Destination'+(fresh?' · D: Driver (last update '+new Date(r.location_updated_at).toLocaleTimeString()+')':' · Driver location is unavailable or stale.');
   }catch(e){$('rideTripEstimate').textContent='Map unavailable · review the pickup and destination below';$('rideMapNotice').textContent='Could not load the map: '+e.message;}
@@ -644,10 +648,10 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
  async function sync(){
   const id=currentUser?.id||null;
   if(identity!==id){window.SwiftDriverNavigation?.close();stopLocal();desiredOnline=false;commissionSummary=null;commissionSummaryAt=0;autoOnlineFor=null;identity=id;rows=[];knownRides=new Set();firstRideLoad=true;draw();await refresh();}
-  $('rideOnline').hidden=currentProfile?.role!=='driver';window.dispatchEvent(new Event('swift-driver-presence-ui'));if(id&&currentProfile?.role==='driver'&&autoOnlineFor!==id){autoOnlineFor=id;try{const preference=await rpc('swiftride_driver_online');if(preference.online)await startOnline(false);else notice('Offline for ride alerts. Tap Go online to resume.');}catch(e){autoOnlineFor=null;notice('Online preference could not load: '+e.message);}}loadVehicle();dashboard();
+  $('rideOnline').hidden=currentProfile?.role!=='driver';window.dispatchEvent(new Event('swift-driver-presence-ui'));if(id&&currentProfile?.role==='driver'&&autoOnlineFor!==id){autoOnlineFor=id;try{const preference=await rpc('swiftride_driver_online');if(preference.online&&!window.SwiftDriverWelcome)await startOnline(false);else notice('Offline for ride alerts. Tap Go online to resume.');}catch(e){autoOnlineFor=null;notice('Online preference could not load: '+e.message);}}loadVehicle();dashboard();
   if(!document.hidden&&currentUser)await refresh();
  }
- window.SwiftDriverRideBridge={action:performRideAction,finish(id){const ride=rows.find(r=>r.id===id);if(ride?.payment_method==='SwiftPay'&&window.SwiftTeamScanner){window.SwiftTeamScanner.payment();return;}const button=[...$('rideRows').querySelectorAll('button[data-action=completed]')].find(b=>b.dataset.id===id);if(button)button.click();else notice('Open your current ride to complete payment.');}};sync();setInterval(sync,5000);
+ window.SwiftDriverRideBridge={get rows(){return rows;},get online(){return online;},get position(){return position;},get busy(){return rideActionBusy;},get offerId(){return mapId;},refresh,openOffer:showMap,async goOnline(){await startOnline(true);return true;},async goOffline(){await rpc('swiftride_driver_online',{p_online:false});desiredOnline=false;stopLocal();try{await rpc('swiftride_presence',{p_online:false});}catch{}await refresh();return false;},resumeTracking:()=>startOnline(false),action:performRideAction,finish(id){const ride=rows.find(r=>r.id===id);if(ride?.payment_method==='SwiftPay'&&window.SwiftTeamScanner){window.SwiftTeamScanner.payment();return;}const button=[...$('rideRows').querySelectorAll('button[data-action=completed]')].find(b=>b.dataset.id===id);if(button)button.click();else notice('Open your current ride to complete payment.');}};sync();setInterval(sync,5000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){sample();refresh();}});
  // GPS may expire in the background; the saved ride-alert preference does not.
  window.addEventListener('pagehide',()=>{stopLocal();});
@@ -826,7 +830,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 #serviceZoneDialog{padding:22px!important;width:min(900px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;margin:auto!important}#serviceZoneDialog h2{font-size:20px;font-weight:600}#serviceZoneDialog p{font-size:12px;line-height:1.7;color:#73806e;margin:12px 0}.zone-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.zone-tools input{width:240px!important;margin:0!important}.zone-tools button{border:1px solid #dfe6dc;border-radius:7px;padding:9px 12px;font-size:12px;background:#fff;color:#354936}#serviceZoneMap{height:400px;min-height:260px;background:#f0f3ed;border-radius:9px}#serviceZoneMap button{all:revert}#zoneSave{background:#354936;color:#fff}#zoneNotice{overflow-wrap:anywhere}
 </style><script src="merchant-admin-requests.js?v=20261009"></script><link rel="stylesheet" href="merchant-management.css?v=20261009"><footer style="text-align:center;padding:18px;font:12px system-ui"><a href="privacy.html">Privacy</a> · <a href="delete-account.html">Account &amp; data deletion</a></footer>
 </body></html>
-<link rel="stylesheet" href="driver-navigation.css?v=quality20261211"><script src="driver-navigation.js?v=20261010road"></script><script src="team-ui.js?v=orders2"></script>
+<link rel="stylesheet" href="driver-navigation.css?v=quality20261211"><script src="driver-navigation.js?v=driverduty20261212"></script><script src="team-ui.js?v=orders2"></script>
 <script src="team-notifications.js?v=slim20261211a"></script>
 
 <script src="runner-receipts.js?v=orders2"></script>
@@ -839,7 +843,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 <script src="merchant-order-fees.js?v=launch20261025"></script>
 
 <script src="runner-heading.js?v=20261212"></script><link rel="stylesheet" href="runner-welcome.css?v=20261212"><script src="runner-welcome.js?v=shift20261212"></script>
-<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="runner-offer-timer.js?v=offer45b-20261212"></script><script src="run-navigation.js?v=offer45b-20261212"></script>
+<link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="runner-offer-timer.js?v=driverduty20261212"></script><script src="run-navigation.js?v=offer45b-20261212"></script>
 
 
 
@@ -857,3 +861,4 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 
 
 <link rel="stylesheet" href="runner-map-home.css?v=offer45-20261212"><script src="runner-map-home.js?v=offer45-20261212"></script>
+<link rel="stylesheet" href="driver-welcome.css?v=driverduty20261212"><link rel="stylesheet" href="driver-map-home.css?v=driverduty20261212"><script src="driver-welcome.js?v=driverduty20261212"></script><script src="driver-map-home.js?v=driverduty20261212"></script><script src="ride-offer-gestures.js?v=driverduty20261212"></script><script src="driver-offer.js?v=driverduty20261212"></script><link rel="stylesheet" href="worker-tiers.css?v=driverduty20261212"><script src="worker-tiers.js?v=driverduty20261212"></script>

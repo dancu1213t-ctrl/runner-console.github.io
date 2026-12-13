@@ -1,0 +1,60 @@
+html.driver-welcome-open #dashboardScreen,html.driver-welcome-open body>footer{display:none!important}
+#driverWelcome[hidden],#driverWelcome [hidden]{display:none!important}
+#driverWelcome{--dw-progress:0;min-height:100svh;background:#faf9f6;color:#191919;padding:clamp(20px,5vw,48px) 24px calc(28px + env(safe-area-inset-bottom));font-family:Manrope,system-ui,sans-serif}
+#driverWelcome *{box-sizing:border-box}
+#driverWelcome .dw-shell{max-width:520px;margin:auto}
+#driverWelcome .dw-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;gap:16px}
+#driverWelcome .dw-brand{font-size:23px;letter-spacing:-1px;font-weight:800}
+#driverWelcome .dw-brand>span{color:#e86617}
+#driverWelcome button,#driverWelcome input{font:inherit}
+#driverWelcome button{cursor:pointer}
+#driverWelcome .dw-top button,#driverWelcome .dw-vehicle button,#driverWelcome .dw-back{border:0;background:transparent;color:#65615c;font-size:12px;font-weight:700;padding:12px 0}
+#driverWelcome .dw-steps{display:flex;gap:6px;margin-bottom:30px}
+#driverWelcome .dw-steps i{height:3px;flex:1;background:#e7e4df;border-radius:3px;transition:background .2s}
+#driverWelcome .dw-steps .dw-step-active{background:#f87922}
+#driverWelcome .dw-eyebrow{display:block;font-size:10px;letter-spacing:.16em;font-weight:800;color:#a65016;margin:0 0 15px}
+#driverWelcome h1{font-size:clamp(39px,9vw,58px);font-weight:800;line-height:1.05;letter-spacing:-2.6px;margin:0 0 20px}
+#driverWelcome .dw-intro{font-size:15px;line-height:1.65;color:#76706a;margin:0 0 27px}
+#driverWelcome .dw-intro strong{color:#24211e;font-weight:800}
+#driverWelcome .dw-metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5e1da;border-radius:20px;background:white;padding:24px 0}
+#driverWelcome .dw-metrics>div{padding:0 22px;min-width:0}
+#driverWelcome .dw-metrics>div+div{border-left:1px solid #eeeae5}
+#driverWelcome .dw-metrics span,#driverWelcome .dw-metrics small{display:block;color:#77716a;font-size:11px;line-height:1.6}
+#driverWelcome .dw-metrics strong{display:block;font-size:32px;letter-spacing:-1px;font-weight:800;margin:5px 0}
+#driverWelcome .dw-metric-note{font-size:10px;line-height:1.6;color:#8a837a;margin:10px 4px 24px}
+#driverWelcome .dw-vehicle{display:flex;gap:14px;align-items:center;border-bottom:1px solid #e5e1da;padding:0 0 25px;margin-bottom:26px}
+#driverWelcome .dw-vehicle-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#fff0e4;color:#a64e14;flex-shrink:0}
+#driverWelcome .dw-vehicle-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#driverWelcome .dw-vehicle>div{flex:1;min-width:0}
+#driverWelcome .dw-vehicle small{font-size:9px;letter-spacing:.12em;color:#8c8277;font-weight:700}
+#driverWelcome .dw-vehicle strong{display:block;font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+#driverWelcome .dw-presence{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#driverWelcome .dw-dot{width:9px;height:9px;border-radius:50%;background:#9e978d;box-shadow:0 0 0 5px #eeebe6;margin:0 6px}
+#driverWelcome .dw-presence strong{font-size:14px;font-weight:800}
+#driverWelcome .dw-presence p{font-size:12px;color:#837b72;margin:4px 0 0}
+#driverWelcome .dw-slide{position:relative;display:flex;align-items:center;justify-content:center;height:68px;border-radius:36px;background:#1b1b1b;color:white;overflow:hidden;isolation:isolate;box-shadow:0 8px 22px #1919190d}
+#driverWelcome .dw-slide>span:first-child{font-size:14px;font-weight:800;padding-left:38px}
+#driverWelcome .dw-slide input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#driverWelcome .dw-slide:has(input:focus-visible){outline:3px solid #ff8a35;outline-offset:4px}
+#driverWelcome .dw-slide:has(input:disabled){opacity:.45}
+#driverWelcome .dw-thumb{position:absolute;left:7px;top:7px;width:54px;height:54px;background:#ff822b;color:#171717;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:600;transform:translateX(calc(var(--dw-progress) * (min(520px, 100vw - 48px) - 68px)));pointer-events:none;will-change:transform}
+#driverWelcome .dw-slide-hint{font-size:10px;color:#91877c;text-align:center;margin:10px 0 0}
+#driverWelcome .dw-back{display:block;margin-top:-15px;margin-bottom:15px}
+#driverWelcome .dw-camera{position:relative;height:230px;max-width:250px;margin:0 auto 15px;border:1px solid #e5e0d8;background:#f1eee8;border-radius:100px;overflow:hidden;display:grid;place-items:center}
+#driverWelcome .dw-camera svg{width:145px;height:180px;fill:none;stroke:#baada0;stroke-width:1.8;stroke-linecap:round}
+#driverWelcome .dw-camera video,#driverWelcome .dw-camera img{position:absolute;width:100%;height:100%;object-fit:cover}
+#driverWelcome .dw-camera video{transform:scaleX(-1)}
+#driverWelcome .dw-camera-tip{text-align:center;font-size:11px;color:#8b8075;line-height:1.7;margin:0 0 18px}
+#driverWelcome .dw-photo-actions{display:grid;gap:10px}
+#driverWelcome .dw-primary{border:0;border-radius:16px;background:#ff822b;color:#171717;min-height:54px;font-size:14px;font-weight:800;padding:15px 20px;transition:opacity .15s,transform .15s}
+#driverWelcome .dw-primary:active{transform:scale(.98)}
+#driverWelcome button:disabled{opacity:.45;cursor:wait}
+#driverWelcome .dw-file{display:block;position:relative;text-align:center;border:1px solid #ddd7cf;border-radius:14px;padding:14px;font-size:12px;font-weight:700;overflow:hidden;cursor:pointer}
+#driverWelcome .dw-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#driverWelcome #dwNotice{font-size:12px;line-height:1.6;color:#9b4c18;overflow-wrap:anywhere;margin:18px 0 0}
+#driverWelcome #dwRetry{background:white;border:1px solid #ded7ce;padding:12px 22px;border-radius:12px;margin-top:12px}
+#driverWelcome .dw-view{animation:dw-enter .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dw-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:800px){#driverWelcome .dw-shell{padding:24px 0}#driverWelcome .dw-top{margin-bottom:45px}}
+@media(max-width:370px){#driverWelcome{padding-inline:18px}#driverWelcome .dw-metrics>div{padding-inline:16px}#driverWelcome .dw-metrics strong{font-size:28px}#driverWelcome .dw-thumb{transform:translateX(calc(var(--dw-progress) * (100vw - 104px)))}}
+@media(prefers-reduced-motion:reduce){#driverWelcome *,#driverWelcome *::before{animation:none!important;transition:none!important}}
