@@ -61,15 +61,14 @@ async function decide(decline){if(mutation||!order)return;mutation=true;offerUI.
   if(decline){await runCall('decline_run',{p_order_id:id});declinedRunIds.add(String(id));forgetContext();dialog.close();}
   else if(own()&&order.local_shopping&&order.status==='Claimed'){await startShopping(id);}
   else if(available()){
-   if(!window.SwiftRunnerGPS?.prepareAcceptance)throw Error('Location checks are still loading. Please try again.');
-   $('rnAction').textContent='Checking GPS…';await window.SwiftRunnerGPS.prepareAcceptance();$('rnAction').textContent='Accepting…';await runCall('claim_run',{p_order_id:id});stopLoudAlarm();switchTab('active');await fetchOrders(false,true);await open(id,true);window.SwiftRunnerGPS?.update?.();
+   $('rnAction').textContent='Accepting…';await runCall('claim_run',{p_order_id:id});stopLoudAlarm();switchTab('active');await fetchOrders(false,true);await open(id,true);window.SwiftRunnerGPS?.update?.();
   }else if(own()&&index()<stops.length-1&&order.run_stops?.length){await runCall('swift_runner_collect_stop',{p_order_id:id,p_expected_stop:index()});await fetchOrders(false,true);await open(id,true);}
   else if(own()&&order.status==='Claimed'){await runCall('set_run_status',{p_order_id:id,p_status:'On the Way'});await fetchOrders(false,true);await open(id,true);}
   else if(own()&&order.payment_method==='SwiftPay'){dialog.close();SwiftTeamScanner.payment();}
   else if(own()){await runCall('set_run_status',{p_order_id:id,p_status:'Delivered'});forgetContext();dialog.close();switchTab('history');}
  });await fetchOrders(false,true);}
  catch(e){await fetchOrders(false,true);dialog.classList.add('rn-error');$('rnStatus').hidden=false;$('rnStatus').textContent=/abort|timeout|fetch|network/i.test(e.message||'')?'Connection interrupted. Check your active runs before trying again.':e.message;}
- finally{mutation=false;offerUI.setBusy(false);$('rnAction').disabled=false;$('rnDecline').disabled=false;if(dialog.open){render();if($('rnAction').textContent==='Checking GPS…'||$('rnAction').textContent==='Accepting…')$('rnAction').textContent=label;}}
+ finally{mutation=false;offerUI.setBusy(false);$('rnAction').disabled=false;$('rnDecline').disabled=false;if(dialog.open){render();if($('rnAction').textContent==='Accepting…')$('rnAction').textContent=label;}}
 }
 $('rnAction').onclick=()=>decide(false);$('rnDecline').onclick=()=>decide(true);
 $('rnChat').onclick=async()=>{const tracking=order?.customer_tracking_id;if(!tracking||!own())return;const button=$('rnChat');button.disabled=true;button.textContent='Opening…';try{if(!await window.SwiftOrderChat?.open(tracking))$('rnStatus').textContent='Chat is reconnecting. Please try again.';}catch{$('rnStatus').textContent='Could not open chat. Please try again.';}finally{button.disabled=false;button.textContent='Chat';}};
