@@ -20,3 +20,7 @@
 #swiftRideMap.trip-sheet-collapsed header{right:16px}
 #swiftRideMap.trip-sheet-collapsed #rideTimedOffer{padding-top:4px;padding-bottom:8px}
 @media(prefers-reduced-motion:no-preference){#runNavigation .rn-sheet,#driverNavigation footer,#swiftRideMap .ride-offer-dock{transition:transform .18s ease-out}#runNavigation.trip-sheet-collapsed .rn-map-stage{animation:map-focus-in .2s ease-out}@keyframes map-focus-in{from{opacity:.85}to{opacity:1}}}
+
+#runNavigation.trip-sheet-collapsed:not(.rn-offer) .rn-actions,#driverNavigation.trip-sheet-collapsed #navAction{display:none!important}
+
+#runNavigation .rn-store-total[hidden],#runNavigation #rnCollection[hidden]{display:none!important}
