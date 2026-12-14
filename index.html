@@ -238,7 +238,7 @@ html[data-worker-boot="error"] .ws-progress{visibility:hidden}@keyframes ws-trav
   let declinedRunIds=new Set(),grossTotals={};
   const SUPABASE_URL = 'https://sbjadbqlmkktljfpqowc.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNiamFkYnFsbWtrdGxqZnBxb3djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5MTc2NTIsImV4cCI6MjEwMjQ5MzY1Mn0.RCgn8yNmxkQWFPu6sJdyYD3_zJ7n2QmvPQjqZC70F8s';
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true}});
   // Add the VAPID public key in Step 2. The private key must never be placed here.
   const VAPID_PUBLIC_KEY = 'BKTjfXsnMNAs70x7eD-NAHRDDfq4ldiKx4WdFm4Wp6Rb3r3vtYYxa2u1WKCbBJkKX2W7u2FuLGgJnUIff6aRN9Y';
   const CASHOUT_WHATSAPP_NUMBER = '5016080205';
@@ -855,7 +855,7 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 
 <script src="merchant-order-fees.js?v=launch20261025"></script>
 
-<script src="runner-heading.js?v=20261212"></script><link rel="stylesheet" href="runner-welcome.css?v=20261212"><script src="runner-welcome.js?v=weekly15-20261213"></script>
+<script src="runner-heading.js?v=20261212"></script><link rel="stylesheet" href="runner-welcome.css?v=20261212"><script src="runner-welcome.js?v=persist20261213"></script>
 <link rel="stylesheet" href="run-navigation.css?v=slim20261211"><script src="dispatch-editor.js?v=pricing20261106"></script><script src="run-route-progress.js?v=app-ui20261024d"></script><link rel="stylesheet" href="run-offer-ui.css?v=slim20261211"><script src="run-offer-ui.js?v=swiftdriver20261211"></script><script src="runner-offer-timer.js?v=driverduty20261212"></script><script src="run-navigation.js?v=mapstudio20261213"></script>
 
 
@@ -873,8 +873,8 @@ renderOrders=function(){originalRenderOrders();if(currentProfile?.role!=='admin'
 <script src="runner-delivery-location.js?v=acceptnogps20261212"></script>
 
 
-<link rel="stylesheet" href="runner-map-home.css?v=offer45-20261212"><script src="runner-map-home.js?v=landmarks20261213"></script>
-<link rel="stylesheet" href="driver-welcome.css?v=driverduty20261212"><link rel="stylesheet" href="driver-map-home.css?v=driverduty20261212"><script src="driver-welcome.js?v=weekly15-20261213"></script><script src="driver-map-home.js?v=landmarks20261213"></script><script src="ride-offer-gestures.js?v=driverduty20261212"></script><script src="driver-offer.js?v=driverduty20261212"></script><link rel="stylesheet" href="worker-tiers.css?v=driverduty20261212"><script src="worker-tiers.js?v=driverduty20261212"></script><link rel="stylesheet" href="trip-sheets.css?v=paidguard20261213"><script src="trip-sheets.js?v=paidguard20261213"></script>
+<link rel="stylesheet" href="runner-map-home.css?v=offer45-20261212"><script src="runner-map-home.js?v=persist20261213"></script>
+<link rel="stylesheet" href="driver-welcome.css?v=driverduty20261212"><link rel="stylesheet" href="driver-map-home.css?v=driverduty20261212"><script src="driver-welcome.js?v=persist20261213"></script><script src="driver-map-home.js?v=persist20261213"></script><script src="ride-offer-gestures.js?v=driverduty20261212"></script><script src="driver-offer.js?v=driverduty20261212"></script><link rel="stylesheet" href="worker-tiers.css?v=driverduty20261212"><script src="worker-tiers.js?v=driverduty20261212"></script><link rel="stylesheet" href="trip-sheets.css?v=paidguard20261213"><script src="trip-sheets.js?v=paidguard20261213"></script>
 
 
 <script src="worker-session.js?v=welcome20261213" onerror="document.documentElement.dataset.workerBoot='signed-out';document.getElementById('workerSessionWelcome').hidden=true;"></script>
