@@ -17,6 +17,7 @@ jobs:
       - run: node tools/test-run-offer-ui.cjs
 
       - run: npm install --prefix ../district-onboarding/qa-deps --no-save --ignore-scripts jsdom@26.1.0
+      - run: node tools/test-worker-session.cjs
       - run: node tools/test-runner-welcome.cjs
 
       - run: node tools/test-runner-shift-home.cjs

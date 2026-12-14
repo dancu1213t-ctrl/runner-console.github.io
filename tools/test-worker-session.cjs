@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{JSDOM}=require(process.env.SWIFT_JSDOM||path.resolve(__dirname,'../../district-onboarding/qa-deps/node_modules/jsdom'));
+const read=n=>fs.readFileSync(path.resolve(__dirname,'..',n),'utf8'),wait=()=>new Promise(r=>setTimeout(r,15));
+async function setup(mode='runner'){
+ const dom=new JSDOM(read('index.html'),{url:'https://runner.swiftshopow.com/',runScripts:'outside-only'}),w=dom.window;let calls=0,loads=0,signouts=0,resolveSession;
+ const first=new Promise(resolve=>resolveSession=resolve);w.currentUser=null;w.currentProfile=null;
+ w.supabaseClient={auth:{getSession:async()=>{calls++;if(calls===1)return first;if(mode==='invalid-profile')return{data:{session:null}};return{data:{session:{user:{id:'returning'}}}};},signOut:async()=>{signouts++;return{error:Error('Offline')};}}};
+ w.loadSignedInUser=async user=>{loads++;if(mode==='profile-failure')return;if(mode==='invalid-profile')return;if(mode==='pending'){const pending=w.document.createElement('section');pending.id='workerWaiting';pending.hidden=false;w.document.body.append(pending);return;}w.currentUser=user;w.currentProfile={role:mode};w.document.getElementById('dashboardScreen').classList.remove('hide');w.document.getElementById('loginScreen').classList.add('hide');};
+ w.eval(read('worker-session.js'));await wait();return{w,dom,resolve:resolveSession,counts:()=>({calls,loads,signouts})};
+}
+(async()=>{
+ const html=read('index.html');assert.ok(!html.includes("DOMContentLoaded',async()=>{const {data:{session}}=await supabaseClient.auth.getSession()"),'Only one startup restorer');
+ for(const role of ['runner','driver']){const t=await setup(role),d=t.w.document;assert.equal(d.documentElement.dataset.workerBoot,'checking');assert.equal(t.w.getComputedStyle(d.getElementById('loginScreen')).display,'none','No login flash while checking');t.resolve({data:{session:{user:{id:'returning'}}}});await wait();assert.equal(d.documentElement.dataset.workerBoot,'ready');assert.equal(d.getElementById('workerSessionWelcome').hidden,true);assert.equal(t.w.currentProfile.role,role);assert.equal(t.counts().loads,1);t.w.SwiftWorkerSession.retry();await wait();assert.equal(t.counts().loads,1,'No duplicate readiness initialization');t.dom.window.close();}
+ let t=await setup('new');t.resolve({data:{session:null}});await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'signed-out');assert.equal(t.counts().loads,0);assert.notEqual(t.w.getComputedStyle(t.w.document.getElementById('loginScreen')).display,'none');t.dom.window.close();
+ t=await setup('pending');t.resolve({data:{session:{user:{id:'waiting'}}}});await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'ready');assert.equal(t.w.document.getElementById('workerWaiting').hidden,false,'Approval waiting screen preserved');assert.equal(t.w.currentProfile,null);t.dom.window.close();
+ t=await setup();t.resolve({error:Error('Connection interrupted')});await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'error');assert.match(t.w.document.getElementById('workerSessionMessage').textContent,/Connection/);assert.equal(t.counts().signouts,0,'Network failure keeps saved session');t.w.document.getElementById('workerSessionRetry').click();await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'ready');t.dom.window.close();
+ t=await setup('profile-failure');t.resolve({data:{session:{user:{id:'returning'}}}});await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'error');assert.equal(t.counts().signouts,0);t.dom.window.close();
+ t=await setup('invalid-profile');t.resolve({data:{session:{user:{id:'missing'}}}});await wait();assert.equal(t.w.document.documentElement.dataset.workerBoot,'signed-out');t.dom.window.close();
+ console.log('PASS returning runner/driver session restoration, no login flash, new visit, pending approval, offline retry, no forced logout and no duplicate initialization');
+})().catch(e=>{console.error(e);process.exit(1);});
+
