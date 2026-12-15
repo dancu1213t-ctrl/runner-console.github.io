@@ -25,6 +25,7 @@ jobs:
       - run: node tools/test-runner-offer-timer.cjs
 
       - run: node tools/test-driver-ui-return.cjs
+      - run: node tools/test-driver-single-map.cjs
 
       - run: node tools/test-trip-sheets.cjs
 

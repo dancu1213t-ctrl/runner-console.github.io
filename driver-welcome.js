@@ -1,34 +1,16 @@
-/* Animated driver entry. Going online needs no photo and has no daily time limit. */
-(()=>{'use strict';const $=id=>document.getElementById(id);let owner='',generation=0,busy=false,ready=false;
-const root=document.createElement('section');root.id='driverWelcome';root.hidden=true;root.setAttribute('aria-label','Your driver dashboard');root.innerHTML="<div class=\"dw-shell\"><header class=\"dw-top\"><span class=\"dw-brand\">Swift<span>Ride</span></span><button id=\"dwLogout\" type=\"button\">Sign out</button></header><section id=\"dwProfile\" class=\"dw-view\"><span class=\"dw-eyebrow\">YOUR NEXT RIDE STARTS HERE</span><h1>Ready when<br>you are.</h1><p class=\"dw-intro\">Welcome back, <strong id=\"dwName\"></strong></p><div class=\"dw-metrics\"><div><span>Customer rating</span><strong id=\"dwRating\">—</strong><small id=\"dwRatingCount\">Loading your ratings</small></div><div><span>Acceptance rate</span><strong id=\"dwAcceptance\">—</strong><small id=\"dwResponseCount\">Loading your history</small></div></div><p class=\"dw-metric-note\">Acceptance = accepted ÷ accepted + declined rides recorded in your history.</p><div class=\"dw-vehicle\"><span class=\"dw-vehicle-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\"><circle cx=\"8\" cy=\"23\" r=\"5\"/><circle cx=\"25\" cy=\"23\" r=\"5\"/><path d=\"m8 23 6-12 8 12M12 15h10l3 8M18 8h5l2 6M12 10h5\"/></svg></span><div><small>YOUR VEHICLE</small><strong id=\"dwVehicle\">Loading…</strong></div><button id=\"dwEdit\" type=\"button\">Edit profile</button></div><div class=\"dw-presence\"><span class=\"dw-dot\"></span><div><strong id=\"dwOffline\">Checking availability…</strong><p id=\"dwHint\">Getting your account ready.</p></div></div><label class=\"dw-slide\" id=\"dwSlideLabel\"><span id=\"dwSlideText\">Slide to go online</span><span class=\"dw-thumb\" aria-hidden=\"true\">→</span><input id=\"dwSlide\" type=\"range\" min=\"0\" max=\"100\" value=\"0\" aria-label=\"Slide to go online\" disabled></label><p class=\"dw-slide-hint\">Slide right, or use the arrow keys and release.</p></section><p id=\"dwNotice\" role=\"status\" aria-live=\"polite\"></p><button id=\"dwRetry\" type=\"button\" hidden>Try again</button></div>";
-$('dashboardScreen').before(root);
-function identity(token){return token===generation&&currentProfile?.role==='driver'&&currentUser?.id===owner;}
-function active(){return window.SwiftDriverRideBridge?.rows.some(r=>r.driver_id===owner&&['fare_approval','accepted','en_route','arrived','in_progress','queued'].includes(r.status));}
-function showWelcome(){ready=false;root.hidden=false;document.documentElement.classList.add('driver-welcome-open');$('dashboardScreen').inert=true;stopLoudAlarm();}
-function showRuns(){ready=true;root.hidden=true;document.documentElement.classList.remove('driver-welcome-open');$('dashboardScreen').inert=false;window.switchTab('rides');window.dispatchEvent(new Event('swift-driver-ready'));window.SwiftDriverRideBridge.refresh();}
-function offline(){showWelcome();$('dwOffline').textContent='You are offline';$('dwHint').textContent='Go online when you’re ready to drive.';$('dwSlide').disabled=busy;}
-async function rpc(name){const r=await supabaseClient.rpc(name).abortSignal(AbortSignal.timeout(12000));if(r.error)throw r.error;return r.data;}
-async function prepare(){const token=++generation;busy=true;showWelcome();$('dwSlide').disabled=true;$('dwRetry').hidden=true;$('dwNotice').textContent='';$('dwName').textContent=currentProfile.display_name||'Driver';
- try{const [data,pref]=await Promise.all([rpc('swiftride_driver_home'),rpc('swiftride_driver_online')]);if(!identity(token))return;
- $('dwName').textContent=data.name||currentProfile.display_name||'Driver';const count=Number(data.rating?.count)||0,average=Number(data.rating?.average);$('dwRating').textContent=count&&Number.isFinite(average)?'★ '+average.toFixed(1):'New';$('dwRatingCount').textContent=count?count+' customer rating'+(count===1?'':'s'):'No ratings yet';
- $('dwAcceptance').textContent=data.acceptance==null?'—':Number(data.acceptance)+'%';$('dwResponseCount').textContent=Number(data.accepted)+Number(data.declined)>0?data.accepted+' accepted · '+data.declined+' declined':'No offers answered yet';$('dwVehicle').textContent=data.vehicle||'Vehicle not set';
- if(pref.online||Number(data.active_runs)>0||active()){await window.SwiftDriverRideBridge.resumeTracking();if(identity(token))showRuns();}else offline();
- }catch(e){if(identity(token)){$('dwOffline').textContent='Could not load your account';$('dwNotice').textContent=e.message||'Check your connection and try again.';$('dwRetry').hidden=false;}}
- finally{if(identity(token)){busy=false;$('dwSlide').disabled=false;}}
+/* Driver availability bridge. The map owns the screen; no blocking welcome/photo overlay. */
+(()=>{'use strict';let account='',busy=false,ticket=0;
+const driver=()=>typeof currentProfile!=='undefined'&&currentProfile?.role==='driver'&&typeof currentUser!=='undefined'&&!!currentUser?.id;
+async function toggle(){if(busy||!driver())return;busy=true;window.dispatchEvent(new Event('swift-driver-availability-busy'));
+ try{const bridge=window.SwiftDriverRideBridge;if(bridge.online)await bridge.goOffline();else{await bridge.goOnline();window.syncExistingPushSubscription?.();}window.dispatchEvent(new Event('swift-driver-ready'));await window.SwiftDriverDuty?.refresh?.(true);}
+ catch(e){const n=document.getElementById('rideDutyMapNotice');if(n)n.textContent=e.message||'Could not change availability. Try again.';throw e;}
+ finally{busy=false;window.dispatchEvent(new Event('swift-driver-availability-busy'));}
 }
-async function toggle(){if(busy)return;const token=generation;busy=true;$('dwSlide').disabled=true;$('dwNotice').textContent='';
- try{if(window.SwiftDriverRideBridge.online){await window.SwiftDriverRideBridge.goOffline();if(identity(token))offline();}
- else{await window.SwiftDriverRideBridge.goOnline();if(identity(token)){showRuns();window.syncExistingPushSubscription?.();}}}
- catch(e){if(identity(token))$('dwNotice').textContent='Could not connect: '+e.message;}
- finally{if(identity(token)){busy=false;$('dwSlide').disabled=false;}}
+async function sync(){const id=driver()?currentUser.id:'';if(id===account)return;account=id;const token=++ticket;
+ const dashboard=document.getElementById('dashboardScreen');if(dashboard)dashboard.inert=false;document.documentElement.classList.remove('driver-welcome-open');const legacy=document.getElementById('driverWelcome');if(legacy)legacy.remove();if(!id)return;
+ try{const r=await supabaseClient.rpc('swiftride_driver_online').abortSignal(AbortSignal.timeout(12000));if(token!==ticket||r.error)return;if(r.data?.online)await window.SwiftDriverRideBridge.resumeTracking();if(token===ticket)window.dispatchEvent(new Event('swift-driver-ready'));}catch{}
 }
-function sync(){if(typeof currentProfile==='undefined'||typeof currentUser==='undefined')return;const id=currentProfile?.role==='driver'?currentUser?.id||'':'';if(id===owner)return;owner=id;++generation;ready=false;busy=false;if(!id){root.hidden=true;document.documentElement.classList.remove('driver-welcome-open');$('dashboardScreen').inert=false;return;}prepare();}
-const init=window.initDashboard;window.initDashboard=function(){if(currentProfile?.role==='driver')showWelcome();const result=init.apply(this,arguments);sync();return result;};
-window.toggleDriverAvailability=toggle;$('rideOnline').onclick=toggle;
-$('dwSlide').oninput=e=>root.style.setProperty('--dw-progress',String(Number(e.target.value)/100));
-function release(){const input=$('dwSlide');if(input.disabled)return;const complete=Number(input.value)>=90;input.value=0;root.style.setProperty('--dw-progress','0');if(complete)toggle();}
-$('dwSlide').onchange=release;$('dwSlide').onpointerup=release;$('dwSlide').onpointercancel=()=>{$('dwSlide').value=0;root.style.setProperty('--dw-progress','0');};$('dwSlide').onkeyup=e=>{if(['ArrowRight','End'].includes(e.key)&&Number(e.target.value)>=90)release();};
-$('dwRetry').onclick=prepare;$('dwLogout').onclick=()=>window.handleRunnerLogout();$('dwEdit').onclick=()=>{root.hidden=true;document.documentElement.classList.remove('driver-welcome-open');$('dashboardScreen').inert=false;window.switchTab('profile');};
-window.addEventListener('swift-workspace-page',e=>{if(owner&&!ready&&root.hidden&&e.detail?.page!=='profile')offline();});
-window.SwiftDriverWelcome={get ready(){return ready;},refresh:prepare,pause:offline,closed(){offline();$('dwOffline').textContent='Sunday · Day off';$('dwHint').textContent='Rides resume Monday.';$('dwSlide').disabled=true;},sync};sync();
+const init=window.initDashboard;window.initDashboard=function(){const r=init.apply(this,arguments);sync();return r;};
+window.toggleDriverAvailability=toggle;const button=document.getElementById('rideOnline');if(button)button.onclick=()=>toggle().catch(()=>{});
+window.SwiftDriverWelcome={get ready(){return driver();},get busy(){return busy;},refresh:sync,pause(){window.SwiftDriverDuty?.refresh?.();},sync};sync();
 })();

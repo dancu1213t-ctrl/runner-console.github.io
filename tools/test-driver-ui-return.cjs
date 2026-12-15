@@ -22,8 +22,8 @@ w.eval(source);for(const p of ['driver-welcome.js','driver-map-home.js','ride-of
 }
 (async()=>{
 for(const name of ['driver-welcome.js','driver-map-home.js','ride-offer-gestures.js','driver-offer.js','runner-welcome.js','runner-map-home.js','runner-offer-timer.js','driver-navigation.js','map-landmarks.js'])assert.ok(html.includes('src="'+name+'?'),name+' retained');
-let t=await setup();assert.equal(t.$('driverWelcome').hidden,false);assert.equal(t.$('dwPhoto'),null,'no photo stage');assert.equal(t.cameras(),0);
-assert.equal(t.$('dwName').textContent,'Test driver');t.$('dwSlide').value=100;t.$('dwSlide').dispatchEvent(new t.w.Event('change'));await flush();await flush();
+let t=await setup();assert.equal(t.$('driverWelcome'),null);assert.equal(t.$('dwPhoto'),null,'no photo stage');assert.equal(t.$('driverMapHome').hidden,false);assert.equal(t.cameras(),0);
+assert.equal(t.$('rideDutyRunnerName').textContent,'Test driver');t.$('rideDutyPresence').value=100;t.$('rideDutyPresence').dispatchEvent(new t.w.Event('change'));await flush();await flush();
 assert.equal(t.w.SwiftDriverWelcome.ready,true);assert.equal(t.$('driverMapHome').hidden,false);assert.equal(t.w.SwiftDriverDuty.canAccept,true);assert.doesNotMatch(t.$('driverMapHome').textContent,/six.hour|6.hour|shift complete/i);
 assert.match(t.$('rideDutyMapNotice').textContent,/location|map|GPS/i);
 await t.w.SwiftDriverRideBridge.openOffer('ride-test',true);assert.equal(t.$('swiftRideMap').open,true);assert.equal(t.$('rideTimedOffer').hidden,false);
@@ -34,3 +34,4 @@ assert.ok(!t.calls.some(c=>['swiftride_photo','swiftride_shift_status','swiftrid
 t.dom.window.close();t=await setup({changed:true});await t.w.SwiftDriverRideBridge.action('ride-test','accept',{disabled:false,textContent:'Accept ride'});assert.equal(t.calls.filter(c=>c.name==='swiftride_action_priced').length,0);assert.match(t.$('rideOfferStatus').textContent,/fare has changed/);t.dom.window.close();
 console.log('PASS map UI and animated online/accept sliders with denied GPS; no camera, six-hour or extra timer gate; changed fares rejected; runner assets retained');
 })().catch(e=>{console.error(e);process.exit(1);});
+
