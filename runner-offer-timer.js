@@ -10,5 +10,5 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&valid()&&waiting)check();});window.addEventListener('online',()=>{if(valid()&&waiting)check();});
  return {canAccept,get pending(){return !!(valid()&&waiting&&outcome==='pending');},stop,sync(order,enabled){if(!enabled||!order){waiting=false;host.hidden=true;stop();if(id){id='';++version;loading=false;}return;}waiting=true;host.hidden=false;const key=String(order.order_id),uid=currentUser?.id||'';if(key!==id||uid!==owner){++version;id=key;owner=uid;deadline=0;offset=0;outcome='';loading=false;notified=false;locked=false;nextCheck=0;time.textContent='Connecting offer timer…';input.disabled=true;stop();interval=setInterval(tick,100);check();}else{if(interval===null)interval=setInterval(tick,100);tick();}}};
 }
-window.SwiftRunnerOfferTimer={create};
+window.SwiftRunnerOfferTimer={create,version:'runner20261224r2'};
 })();
