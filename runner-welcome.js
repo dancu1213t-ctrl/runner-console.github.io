@@ -6,8 +6,8 @@ root.innerHTML='<div class="rw-shell"><header class="rw-top"><span class="rw-bra
 $('dashboardScreen').before(root);
 function same(t){return t===generation&&currentUser?.id===owner&&currentProfile?.role==='runner';}
 async function rpc(name,args={}){const r=await supabaseClient.rpc(name,args).abortSignal(AbortSignal.timeout(12000));if(r.error)throw r.error;return r.data;}
-function showWelcome(){ready=false;root.hidden=false;document.documentElement.classList.add('runner-welcome-open');$('dashboardScreen').inert=true;stopLoudAlarm();}
-function showRuns(page='available'){ready=true;root.hidden=true;document.documentElement.classList.remove('runner-welcome-open');$('dashboardScreen').inert=false;window.switchTab(page);window.dispatchEvent(new Event('swift-runner-ready'));window.renderOrders();}
+function showWelcome(){ready=false;root.hidden=false;window.SwiftRunnerDuty?.previewOffline?.(root);document.documentElement.classList.add('runner-welcome-open');$('dashboardScreen').inert=true;stopLoudAlarm();}
+function showRuns(page='available'){window.SwiftRunnerDuty?.releaseMap?.();ready=true;root.hidden=true;document.documentElement.classList.remove('runner-welcome-open');$('dashboardScreen').inert=false;window.switchTab(page);window.dispatchEvent(new Event('swift-runner-ready'));window.renderOrders();}
 async function prepare(){
  const t=++generation;busy=true;showWelcome();$('rwName').textContent=currentProfile.display_name||'Runner';$('rwSlide').disabled=true;$('rwRetry').hidden=true;$('rwNotice').textContent='';
  try{const [data,duty]=await Promise.all([rpc('swift_runner_home'),rpc('swift_runner_shift_status')]);if(!same(t))return;

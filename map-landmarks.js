@@ -21,6 +21,6 @@ const api={stores(enabled){storesEnabled=!!enabled;info?.close();schedule();},on
 Promise.resolve().then(()=>google.maps.importLibrary('marker')).then(lib=>{if(disposed)return;Advanced=lib.AdvancedMarkerElement;if(!Advanced)return;ready=true;data.signals.forEach(addSignal);listeners.push(map.addListener('idle',schedule),map.addListener('zoom_changed',schedule),map.addListener('heading_changed',heading));paint();}).catch(()=>{/* Missing marker support must never interrupt navigation. */});
 return api;
 }
-window.SwiftMapLandmarks={attach,normalize,imageURL,signalNode,invalidate(){expires=0;}};
+window.SwiftMapLandmarks={catalogue:load,attach,normalize,imageURL,signalNode,invalidate(){expires=0;}};
 })();
 
