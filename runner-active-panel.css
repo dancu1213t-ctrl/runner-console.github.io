@@ -70,3 +70,6 @@
 html[data-workspace-role=runner] #workerProfilePanel,html[data-workspace-role=runner] #runnerWorkboard{background:#fff!important;border-radius:12px!important;box-shadow:none!important;border-color:#e2e2e2!important}
 html[data-workspace-role=runner] .workspace-nav button{border-radius:8px!important;box-shadow:none!important}
 html[data-workspace-role=runner] .worker-profile-actions button{border-radius:8px!important;box-shadow:none!important;font-family:system-ui!important}
+
+#runNavigation .team-scan-dialog[data-runner-inline] header>div{background:transparent!important;color:#222!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#runNavigation .rn-contact-actions{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
