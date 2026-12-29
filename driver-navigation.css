@@ -63,3 +63,18 @@
  #swiftRideMap .offer-route{gap:17px;padding:17px;margin-top:10px}
 }
 @media(max-height:700px) and (max-width:849px){#swiftRideMap .ride-offer-dock{padding:19px 17px 10px;max-height:70dvh}#swiftRideMap .ride-money-lead strong{font-size:34px!important}#swiftRideMap .offer-route{gap:7px;padding:8px 11px}#swiftRideMap .offer-customer{margin-bottom:7px}#swiftRideMap #rideOfferActions button{min-height:44px}}
+
+/* Readable pickup instructions and an uninterrupted boarding flow. */
+#driverNavigation .nav-instruction h3{font-size:clamp(24px,5.8vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.6px}
+#navDestination{font-size:15px;line-height:1.4;margin:8px 0 0;font-weight:600;overflow-wrap:anywhere}
+#driverNavigation h2{font-size:clamp(20px,4.7vw,26px);line-height:1.15}
+#navPassengerLabel{display:block;font-size:10px;letter-spacing:.08em;color:#637367;margin-bottom:3px}
+#driverNavigation #navCustomer{font-size:clamp(22px,5.8vw,30px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+#driverNavigation[data-stage="arrived"] .nav-instruction{background:#202020}
+#navBoardingNote{font-size:14px;line-height:1.45;margin:8px 0;color:#37443d}
+#navBoardingNote[hidden]{display:none}
+#navActionNotice{font-size:13px;line-height:1.4;margin:8px 0;color:#a52b22}
+#navActionNotice:empty{display:none}
+#driverNavigation .nav-tools>*{flex:1 1 calc(25% - 8px);min-width:90px}
+#driverNavigation .nav-primary{background:#ff7900;color:#171717;border-color:#ff7900;font-weight:800}
+@media(max-height:700px){#driverNavigation[open]{gap:7px}.nav-instruction{padding:10px 14px}#driverNavigation .nav-instruction h3{font-size:23px}#navDestination{margin-top:4px;font-size:13px}#driverNavigation .nav-tools{margin-bottom:6px}#navBoardingNote{margin:5px 0}#driverNavigationMap{min-height:130px}}
