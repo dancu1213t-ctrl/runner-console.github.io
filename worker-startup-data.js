@@ -1,0 +1,7 @@
+/* Fresh startup reads only: no persisted roles, order state or availability. */
+(()=>{'use strict';let actor='',bootstrap=null;const reads=new Map(),allowed=new Set(['swift_runner_home','swift_runner_shift_status','swift_runner_day','swift_worker_profile_v2']);
+function owner(){return typeof currentUser!=='undefined'?currentUser?.id||'':'';}
+function request(name,args={}){const id=owner();if(actor!==id){actor=id;reads.clear();}const shared=id&&allowed.has(name)&&Object.keys(args).length===0,key=id+':'+name;if(shared&&reads.has(key))return reads.get(key);const promise=Promise.resolve(supabaseClient.rpc(name,args).abortSignal(AbortSignal.timeout(12000)));if(shared){reads.set(key,promise);promise.finally(()=>{if(reads.get(key)===promise)reads.delete(key);}).catch(()=>{});}return promise;}
+async function load(user){if(!user?.id)throw Error('Sign-in required');if(bootstrap?.id===user.id)return bootstrap.promise;const task=(async()=>{const [profile,status]=await Promise.all([supabaseClient.from('profiles').select('id, display_name, role, active, dispatch_active').eq('id',user.id).abortSignal(AbortSignal.timeout(15000)).single(),supabaseClient.rpc('swift_worker_status').abortSignal(AbortSignal.timeout(15000))]);if(status.error)throw status.error;if(profile.error&&profile.error.code!=='PGRST116')throw profile.error;return {profile:profile.data,status:status.data};})();bootstrap={id:user.id,promise:task};try{return await task;}finally{if(bootstrap?.promise===task)bootstrap=null;}}
+window.SwiftWorkerReads={request,load};
+})();
